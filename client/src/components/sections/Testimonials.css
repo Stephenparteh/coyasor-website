@@ -1,0 +1,71 @@
+.testimonials {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  align-items: center;
+  max-width: 52rem;
+  margin-inline: auto;
+}
+
+.testimonial {
+  grid-column: 1 / -1;
+  grid-row: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  height: 25rem;
+  min-width: 0;
+  margin: 0;
+  padding: 2rem 1.5rem;
+  text-align: center;
+}
+
+.testimonial blockquote {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  overflow-y: auto;
+  margin: 1.25rem 0;
+}
+
+.testimonial figcaption {
+  display: flex;
+  flex-direction: column;
+}
+
+.testimonial strong {
+  color: var(--heading);
+}
+
+.testimonial span {
+  font-size: 0.9rem;
+}
+
+.testimonials .carousel-arrow {
+  grid-row: 2;
+}
+
+.testimonials .carousel-arrow-prev { justify-self: end; }
+.testimonials .carousel-arrow-next { justify-self: start; }
+
+.testimonials .carousel-dots {
+  grid-column: 1 / -1;
+  color: var(--blue-strong);
+}
+
+@media (min-width: 48rem) {
+  .testimonials {
+    grid-template-columns: auto 1fr auto;
+  }
+
+  .testimonial {
+    grid-column: 2;
+  }
+
+  .testimonials .carousel-arrow {
+    grid-row: 1;
+  }
+
+  .testimonials .carousel-arrow-prev { grid-column: 1; }
+  .testimonials .carousel-arrow-next { grid-column: 3; }
+}

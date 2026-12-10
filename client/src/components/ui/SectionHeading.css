@@ -1,0 +1,30 @@
+.section-heading {
+  margin-bottom: 2.5rem;
+}
+
+.section-heading-center {
+  text-align: center;
+}
+
+.section-heading h2::after {
+  content: '';
+  display: block;
+  width: 3.5rem;
+  height: 4px;
+  margin-top: 0.75rem;
+  border-radius: 2px;
+  background: var(--orange);
+}
+
+.section-heading-center h2::after {
+  margin-inline: auto;
+}
+
+.eyebrow {
+  margin: 0 0 0.25rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--blue-dark);
+}

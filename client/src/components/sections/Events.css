@@ -1,0 +1,20 @@
+.events-grid {
+  max-width: 56rem;
+  margin-inline: auto;
+}
+
+.event-meta {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.25rem 0.5rem;
+  margin: 0;
+  font-size: 0.95rem;
+}
+
+.event-meta dt {
+  font-weight: 600;
+}
+
+.event-meta dd {
+  margin: 0;
+}

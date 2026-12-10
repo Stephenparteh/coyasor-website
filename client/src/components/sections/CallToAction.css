@@ -1,0 +1,14 @@
+.cta {
+  background: var(--dark);
+  color: var(--white);
+}
+
+.cta h2 {
+  color: var(--orange);
+}
+
+.cta p {
+  max-width: 46rem;
+  margin: 0 auto 2rem;
+  font-size: 1.1rem;
+}

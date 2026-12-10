@@ -1,0 +1,46 @@
+.partners {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 1.5rem 2.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.partners li {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 4rem;
+}
+
+.partners img {
+  width: auto;
+  height: 100%;
+  max-width: 11rem;
+  object-fit: contain;
+  filter: grayscale(1);
+  opacity: 0.75;
+  transition: filter 0.2s, opacity 0.2s;
+}
+
+.partners img:hover {
+  filter: none;
+  opacity: 1;
+}
+
+/* Text stand-in until logo files are added. */
+.partners span {
+  max-width: 12rem;
+  font-weight: 600;
+  line-height: 1.3;
+  text-align: center;
+  color: var(--muted);
+  transition: color 0.2s;
+}
+
+.partners span:hover {
+  color: var(--blue-dark);
+}

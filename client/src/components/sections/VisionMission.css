@@ -1,0 +1,19 @@
+.vision-grid {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.vision-card {
+  padding: clamp(1.5rem, 4vw, 2.5rem);
+  border-top: 5px solid var(--blue);
+}
+
+.vision-card .section-heading {
+  margin-bottom: 1.5rem;
+}
+
+@media (min-width: 52rem) {
+  .vision-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
