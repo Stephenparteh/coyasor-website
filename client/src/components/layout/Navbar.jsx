@@ -1,17 +1,21 @@
 import { useState } from 'react'
-import { Link, NavLink } from 'react-router'
+import { Link, NavLink, useLocation } from 'react-router'
 import { donateLink, navLinks, site } from '../../data/site'
 import Icon from '../ui/Icon'
 import './Navbar.css'
 
 export default function Navbar() {
+  const { pathname } = useLocation()
   const [menuOpen, setMenuOpen] = useState(false)
-  const [dropdownOpen, setDropdownOpen] = useState(false)
+  const [openKey, setOpenKey] = useState(null) // `to` of the open dropdown
 
   const closeAll = () => {
     setMenuOpen(false)
-    setDropdownOpen(false)
+    setOpenKey(null)
   }
+
+  // A parent item is active on its own page and on any of its children's pages.
+  const isGroupActive = (link) => [link, ...link.children].some((l) => l.to === pathname)
 
   return (
     <header className="navbar" onKeyDown={(e) => e.key === 'Escape' && closeAll()}>
@@ -38,30 +42,40 @@ export default function Navbar() {
                 <li
                   key={link.to}
                   className="navbar-dropdown"
-                  onPointerEnter={(e) => e.pointerType === 'mouse' && setDropdownOpen(true)}
-                  onPointerLeave={(e) => e.pointerType === 'mouse' && setDropdownOpen(false)}
+                  onPointerEnter={(e) => e.pointerType === 'mouse' && setOpenKey(link.to)}
+                  onPointerLeave={(e) => e.pointerType === 'mouse' && setOpenKey(null)}
                   onBlur={(e) => {
-                    if (!e.currentTarget.contains(e.relatedTarget)) setDropdownOpen(false)
+                    if (!e.currentTarget.contains(e.relatedTarget)) setOpenKey(null)
                   }}
                 >
                   <div className="navbar-dropdown-head">
-                    <NavLink to={link.to} className="navbar-link" onClick={closeAll}>
+                    <NavLink
+                      to={link.to}
+                      end
+                      className={({ isActive }) =>
+                        `navbar-link ${isActive || isGroupActive(link) ? 'active' : ''}`
+                      }
+                      aria-current={isGroupActive(link) ? 'page' : undefined}
+                      onClick={closeAll}
+                    >
                       {link.label}
                     </NavLink>
                     <button
                       type="button"
                       className="navbar-caret"
-                      aria-expanded={dropdownOpen}
+                      aria-expanded={openKey === link.to}
                       aria-label={`${link.label} submenu`}
                       // A mouse click keeps the hover-opened menu open; touch and keyboard toggle it.
                       onClick={(e) =>
-                        setDropdownOpen((open) => e.nativeEvent.pointerType === 'mouse' || !open)
+                        setOpenKey((key) =>
+                          e.nativeEvent.pointerType === 'mouse' || key !== link.to ? link.to : null,
+                        )
                       }
                     >
                       <Icon name="chevronDown" size={16} />
                     </button>
                   </div>
-                  <ul className={`navbar-submenu ${dropdownOpen ? 'is-open' : ''}`}>
+                  <ul className={`navbar-submenu ${openKey === link.to ? 'is-open' : ''}`}>
                     {link.children.map((child) => (
                       <li key={child.to}>
                         <NavLink to={child.to} className="navbar-link" onClick={closeAll}>
@@ -80,9 +94,9 @@ export default function Navbar() {
               ),
             )}
           </ul>
-          <Link to={donateLink.to} className="btn btn-primary navbar-donate" onClick={closeAll}>
+          <NavLink to={donateLink.to} className="btn btn-primary navbar-donate" onClick={closeAll}>
             {donateLink.label}
-          </Link>
+          </NavLink>
         </nav>
       </div>
     </header>

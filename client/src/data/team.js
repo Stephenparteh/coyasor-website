@@ -2,6 +2,7 @@ export const teamSection = {
   eyebrow: 'Our Team',
   heading: 'Meet Our Team',
   link: { label: 'Meet the full team', to: '/team' },
+  previewCount: 3,
 }
 
 // photo: path under /public (initials are shown while empty).
@@ -27,4 +28,8 @@ export const team = [
     photo: '', // TODO: portrait
     socials: { ...noSocials }, // TODO
   },
+  // TODO: placeholder members; replace with real names, roles and portraits.
+  { name: 'Team Member Four', role: 'Role to be announced', photo: '', socials: { ...noSocials } },
+  { name: 'Team Member Five', role: 'Role to be announced', photo: '', socials: { ...noSocials } },
+  { name: 'Team Member Six', role: 'Role to be announced', photo: '', socials: { ...noSocials } },
 ]

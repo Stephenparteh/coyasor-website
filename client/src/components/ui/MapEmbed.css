@@ -1,0 +1,8 @@
+.map {
+  display: block;
+  width: 100%;
+  height: clamp(18rem, 45vw, 26rem);
+  border: 0;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}

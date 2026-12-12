@@ -1,0 +1,39 @@
+.contact-form {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.field label {
+  display: block;
+  margin-bottom: 0.25rem;
+  font-weight: 500;
+  color: var(--heading);
+}
+
+.field input,
+.field textarea {
+  width: 100%;
+  padding: 0.7rem 1rem;
+  border: 1px solid #8a919a;
+  border-radius: 8px;
+  background: var(--white);
+  color: var(--heading);
+}
+
+.field [aria-invalid='true'] {
+  border-color: #b3261e;
+}
+
+.field-error {
+  margin: 0.25rem 0 0;
+  font-size: 0.9rem;
+  color: #b3261e;
+}
+
+.contact-form .btn {
+  justify-self: start;
+}
+
+.contact-success h3 {
+  color: var(--blue-dark);
+}

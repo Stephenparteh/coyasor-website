@@ -4,15 +4,29 @@ export const programsSection = {
   eyebrow: 'Get Involved',
   heading: 'Open Programs',
   applyLabel: 'Apply',
+  closedLabel: 'Closed',
   deadlineLabel: 'Deadline',
+  statusLabels: { open: 'Open', closed: 'Closed' },
 }
 
+const description = [
+  'Placeholder description. Explain what the program is, who can apply and what participants will gain.', // TODO
+  'Placeholder text about the schedule, location and requirements.', // TODO
+]
+
 // TODO: placeholders only. The form builder / CMS will supply real programs later.
-export const programs = [photos.team, photos.summit, photos.training].map((image, i) => ({
+// status: 'open' | 'closed'
+export const programs = [
+  { status: 'open', image: photos.team },
+  { status: 'open', image: photos.summit },
+  { status: 'open', image: photos.training },
+  { status: 'closed', image: photos.summit },
+].map((program, i) => ({
   id: `program-${i + 1}`,
+  slug: `program-${i + 1}`,
   title: `Program ${i + 1} (placeholder)`, // TODO
   summary: 'A short description of this program and who can apply.', // TODO
+  description,
   deadline: 'To be announced', // TODO
-  applyTo: '/programs', // TODO: link to the program's application form
-  image, // TODO
+  ...program,
 }))

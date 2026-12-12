@@ -1,3 +1,5 @@
+import { themes } from './themes'
+
 export const site = {
   name: 'COYASOR',
   logo: { src: '/images/logo.png', alt: 'COYASOR Liberia, Inc.' },
@@ -5,19 +7,15 @@ export const site = {
     'Jamaica Road, Adjacent R.P.M. Ministries, Bush-rod Island, P.O. Box 3704, 1000 Monrovia, 10 Liberia',
   phones: ['+231 880956907', '+231 776533539'],
   email: 'info@coyasor.org',
+  mapQuery: 'Jamaica Road, Bush-rod Island, Monrovia, Liberia',
   copyright: '© 2026 COYASOR | Website by Stephen Parteh',
 }
 
-export const thematicLinks = [
-  { label: 'Youth Diplomacy', to: '/diplomacy' },
-  { label: 'Democracy & Accountability', to: '/democracy' },
-  { label: 'Climate Change', to: '/climate-change' },
-  { label: 'Empowerment', to: '/empowerment' },
-]
+export const thematicLinks = themes.map(({ title, path }) => ({ label: title, to: path }))
 
 export const navLinks = [
   { label: 'Home', to: '/' },
-  { label: 'About', to: '/about' },
+  { label: 'About', to: '/about', children: [{ label: 'Overview', to: '/overview' }] },
   { label: 'Thematic Areas', to: '/thematic-areas', children: thematicLinks },
   { label: 'Programs', to: '/programs' },
   { label: 'Team', to: '/team' },

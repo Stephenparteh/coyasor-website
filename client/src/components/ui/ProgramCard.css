@@ -1,0 +1,54 @@
+.program-card {
+  display: flex;
+  flex-direction: column;
+}
+
+.program-card .card-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.program-card h3 a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.program-card h3 a:hover {
+  color: var(--blue-dark);
+}
+
+.program-status {
+  align-self: flex-start;
+  margin: 0 0 0.75rem;
+  padding: 0.1rem 0.75rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.program-status-open {
+  background: #dff3e4;
+  color: #1c5a2d;
+}
+
+.program-status-closed {
+  background: var(--gray-bg);
+  color: var(--muted);
+}
+
+.program-deadline {
+  margin-top: auto;
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.program-card .btn {
+  align-self: flex-start;
+}
+
+.btn:disabled {
+  background: var(--gray-border);
+  color: var(--muted);
+  cursor: not-allowed;
+}

@@ -1,21 +1,79 @@
-// Placeholder routes. TODO: replace each with real page content.
-export const placeholderPage = {
-  message: 'This page is coming soon.',
-  homeLabel: 'Back to home',
+import { photos } from './images'
+
+// Titles, meta descriptions and page headers for the static routes.
+// Theme pages and program pages take theirs from themes.js and programs.js.
+export const pages = {
+  home: {
+    title: 'COYASOR Liberia | Youth empowerment, diplomacy and democracy',
+    description:
+      'COYASOR is a youth-led civic organization in Liberia working on youth empowerment, diplomacy, governance, democracy and climate change.',
+  },
+  about: {
+    title: 'About | COYASOR Liberia',
+    description:
+      'Learn about COYASOR, founded in 2018 to foster positive change in Liberia and across Africa, and the pillars it is built on.',
+    heading: 'About COYASOR',
+    subtitle: 'Our story, our pillars, our vision and mission',
+    image: photos.team,
+  },
+  overview: {
+    title: 'Overview | COYASOR Liberia',
+    description: 'An overview of who COYASOR is, what we do, where we work and our impact.',
+    heading: 'Overview',
+    subtitle: 'Who we are, what we do, where we work and our impact',
+    image: photos.summit,
+  },
+  thematicAreas: {
+    title: 'Thematic Areas | COYASOR Liberia',
+    description:
+      'COYASOR works in four thematic areas: Youth Diplomacy, Democracy & Accountability, Climate Change and Empowerment.',
+    heading: 'Thematic Areas',
+    subtitle: 'The four areas where we work',
+    image: photos.training,
+  },
+  team: {
+    title: 'Our Team | COYASOR Liberia',
+    description: 'Meet the people leading COYASOR, a youth-led civic organization in Liberia.',
+    heading: 'Our Team',
+    subtitle: 'The people behind COYASOR',
+    image: photos.team,
+  },
+  programs: {
+    title: 'Programs | COYASOR Liberia',
+    description: 'Browse COYASOR programs for young people in Liberia and apply to the ones that are open.',
+    heading: 'Programs',
+    subtitle: 'Find a program and apply',
+    image: photos.summit,
+  },
+  donate: {
+    title: 'Donate | COYASOR Liberia',
+    description: 'Support COYASOR’s work empowering young people in Liberia and across Africa.',
+    heading: 'Donate',
+    subtitle: 'Help us reach more young people',
+    image: photos.training,
+  },
+  contact: {
+    title: 'Contact | COYASOR Liberia',
+    description: 'Contact COYASOR in Monrovia, Liberia by phone, email or the contact form.',
+    heading: 'Contact Us',
+    subtitle: 'We would love to hear from you',
+    image: photos.team,
+  },
+  notFound: {
+    title: 'Page not found | COYASOR Liberia',
+    description: 'This page could not be found.',
+    heading: 'Page not found',
+    message: 'Sorry, we could not find that page.',
+    homeLabel: 'Back to home',
+  },
 }
 
-export const placeholderRoutes = [
-  { path: '/about', title: 'About' },
-  { path: '/overview', title: 'Overview' },
-  { path: '/thematic-areas', title: 'Thematic Areas' },
-  { path: '/diplomacy', title: 'Youth Diplomacy' },
-  { path: '/democracy', title: 'Democracy & Accountability' },
-  { path: '/climate-change', title: 'Climate Change' },
-  { path: '/empowerment', title: 'Empowerment' },
-  { path: '/team', title: 'Team' },
-  { path: '/programs', title: 'Programs' },
-  { path: '/donate', title: 'Donate' },
-  { path: '/contact', title: 'Contact' },
-]
-
-export const notFoundTitle = 'Page not found'
+export const programsPage = {
+  notFoundLabel: 'All programs',
+  backLabel: '← All programs',
+  deadlineLabel: 'Deadline',
+  applyHeading: 'Apply',
+  // TODO: the form builder will replace this placeholder.
+  formPlaceholder: 'Application form coming soon',
+  closedMessage: 'Applications for this program are closed.',
+}

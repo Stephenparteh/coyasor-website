@@ -1,0 +1,24 @@
+.program-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 2rem;
+  margin: 1.5rem 0;
+  padding: 0;
+  list-style: none;
+}
+
+.program-apply {
+  margin-top: 2rem;
+  border: 2px dashed var(--blue);
+  text-align: center;
+}
+
+.program-apply h2 {
+  font-size: 1.4rem;
+}
+
+.program-apply p {
+  margin: 0;
+  font-weight: 600;
+  color: var(--blue-dark);
+}

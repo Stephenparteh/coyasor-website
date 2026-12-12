@@ -1,3 +1,5 @@
+import usePageMeta from '../hooks/usePageMeta'
+import { pages } from '../data/pages'
 import Hero from '../components/sections/Hero'
 import FocusAreas from '../components/sections/FocusAreas'
 import AboutIntro from '../components/sections/AboutIntro'
@@ -12,6 +14,7 @@ import Partners from '../components/sections/Partners'
 import Newsletter from '../components/sections/Newsletter'
 
 export default function Home() {
+  usePageMeta(pages.home)
   return (
     <>
       <Hero />
