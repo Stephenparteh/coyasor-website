@@ -13,6 +13,11 @@
   --dark: #2d3136;
   --dark-text: #d5d9de;
   --hero-overlay-rgb: 8 45 76; /* dark brand blue */
+  --hero-overlay-bottom: rgb(var(--hero-overlay-rgb) / 85%);
+  --hero-overlay-middle: rgb(var(--hero-overlay-rgb) / 66%);
+  --hero-overlay-top: rgb(var(--hero-overlay-rgb) / 15%);
+  --hero-tint: rgb(var(--hero-overlay-rgb) / 20%);
+  --hero-text-shadow: rgb(var(--hero-overlay-rgb) / 70%);
 
   --radius: 12px;
   --shadow: 0 6px 24px rgb(20 30 40 / 8%);
