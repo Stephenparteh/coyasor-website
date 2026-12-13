@@ -1,25 +1,81 @@
 .hero {
-  position: relative;
-  height: clamp(34rem, 80svh, 42rem);
-  overflow: hidden;
-  background: var(--dark);
-  color: var(--white);
+  padding-block: clamp(2rem, 6vw, 5rem);
+  background: var(--white);
 }
 
-.hero-slide {
-  position: absolute;
-  inset: 0;
-  display: flex;
+.hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2.5rem;
   align-items: center;
-  opacity: 0;
-  transition: opacity 0.8s;
 }
 
-.hero-slide.is-active {
-  opacity: 1;
+.hero-title {
+  max-width: 18ch;
+  text-wrap: balance;
+  margin-bottom: 1.25rem;
+  font-size: clamp(2rem, 4.5vw, 3.5rem);
+  font-weight: 700;
+  line-height: 1.1;
 }
 
-.hero-slide img {
+/* The one blue accent. */
+.hero-title::after {
+  content: '';
+  display: block;
+  width: 4rem;
+  height: 5px;
+  margin-top: 1.25rem;
+  border-radius: 3px;
+  background: var(--blue);
+}
+
+.hero-subline {
+  max-width: 52ch;
+  margin-bottom: 2rem;
+  font-size: 1.125rem;
+  color: var(--muted);
+}
+
+.hero-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.hero-notice {
+  margin: 1.25rem 0 0;
+  font-size: 0.9rem;
+}
+
+/* Mobile: one wide tile on top, two small tiles under it. */
+.mosaic {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.mosaic-tile {
+  position: relative;
+  display: block;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: 16px;
+  background: var(--gray-bg);
+}
+
+.mosaic-tile:first-child {
+  grid-column: 1 / -1;
+  aspect-ratio: 4 / 3;
+}
+
+/* overflow: hidden on the tile would clip an inner outline, so draw it on the tile itself. */
+.mosaic-tile:focus-visible {
+  outline: 3px solid var(--blue-strong);
+  outline-offset: 3px;
+}
+
+.mosaic-tile img {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -27,77 +83,91 @@
   object-fit: cover;
 }
 
-.hero-slide::after {
-  content: '';
+.mosaic-chip {
   position: absolute;
-  inset: 0;
-  background: rgb(12 18 26 / 62%);
+  bottom: 0.6rem;
+  left: 0.6rem;
+  max-width: calc(100% - 1.2rem);
+  padding: 0.2rem 0.75rem;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 94%);
+  color: var(--heading);
+  font-size: 0.8rem;
+  font-weight: 600;
+  line-height: 1.5;
 }
 
-.hero-content {
-  position: relative;
-  z-index: 1;
-  text-align: center;
-  padding-block: 3rem 5rem;
+/* Tablet and up: text left, mosaic right with the tall tile spanning both rows. */
+@media (min-width: 40rem) {
+  .hero-grid {
+    grid-template-columns: minmax(0, 45fr) minmax(0, 55fr);
+    gap: 1.5rem;
+  }
+
+  .hero-title {
+    font-size: clamp(1.85rem, 4.5vw, 3.5rem);
+  }
+
+  .hero-subline {
+    font-size: 1rem;
+  }
+
+  .hero-actions {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+
+  .mosaic {
+    grid-template-rows: repeat(2, minmax(0, 1fr));
+    aspect-ratio: 1; /* about 380px tall at 768px wide */
+  }
+
+  .mosaic-tile,
+  .mosaic-tile:first-child {
+    aspect-ratio: auto;
+  }
+
+  .mosaic-tile:first-child {
+    grid-column: 1;
+    grid-row: 1 / -1;
+  }
 }
 
-.hero-title {
-  font-size: clamp(2.25rem, 6vw, 4rem);
-  color: var(--white);
+@media (min-width: 64rem) {
+  .hero-grid {
+    gap: 4rem;
+  }
+
+  .hero-title {
+    font-size: clamp(2rem, 4.5vw, 3.5rem);
+  }
+
+  .hero-subline {
+    font-size: 1.125rem;
+  }
+
+  .mosaic {
+    aspect-ratio: 5 / 4; /* about 480px tall at full width */
+  }
 }
 
-.hero-subtitle {
-  max-width: 40rem;
-  margin: 0 auto 2rem;
-  font-size: clamp(1.1rem, 2.5vw, 1.6rem);
-  font-weight: 500;
+@media (hover: hover) and (min-width: 64rem) and (prefers-reduced-motion: no-preference) {
+  .mosaic-tile img {
+    transition: transform 0.4s;
+  }
+
+  .mosaic-tile:hover img {
+    transform: scale(1.03);
+  }
 }
 
-.hero-actions {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 1rem;
-}
-
-/* Arrows sit at the bottom on small screens so they never cover the text. */
-.hero .carousel-arrow {
-  position: absolute;
-  bottom: 1rem;
-  z-index: 2;
-}
-
-.hero .carousel-arrow-prev { left: 1rem; }
-.hero .carousel-arrow-next { right: 1rem; }
-
-.hero-footer {
-  position: absolute;
-  bottom: 1.25rem;
-  left: 50%;
-  z-index: 2;
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  transform: translateX(-50%);
-}
-
-.hero-pause {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 2rem;
-  height: 2rem;
-  border: 1px solid rgb(255 255 255 / 60%);
-  border-radius: 50%;
-  background: transparent;
-  color: var(--white);
-  cursor: pointer;
-}
-
-@media (min-width: 80rem) {
-  .hero .carousel-arrow {
-    top: 50%;
-    bottom: auto;
-    transform: translateY(-50%);
+/* Narrow tablets: keep "Youth Diplomacy" on one line. */
+@media (min-width: 40rem) and (max-width: 47.99rem) {
+  .mosaic-chip {
+    left: 0.4rem;
+    bottom: 0.4rem;
+    max-width: calc(100% - 0.8rem);
+    padding-inline: 0.5rem;
+    font-size: 0.72rem;
   }
 }

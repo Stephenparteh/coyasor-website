@@ -5,8 +5,6 @@ const paths = {
   chevronLeft: 'M15 5l-7 7 7 7',
   chevronRight: 'M9 5l7 7-7 7',
   check: 'M4 12.5l5 5L20 6.5',
-  pause: 'M9 5v14M15 5v14',
-  play: 'M7 5l12 7-12 7z',
   phone: 'M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z',
   pin: 'M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11zM12 12a2 2 0 1 0 0-4 2 2 0 0 0 0 4z',
   mail: 'M3 6h18v12H3zM3 7l9 7 9-7',

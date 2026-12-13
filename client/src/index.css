@@ -134,13 +134,13 @@ input {
 }
 
 .btn-outline {
-  border-color: var(--white);
-  color: var(--white);
+  border-color: var(--blue-strong);
+  color: var(--blue-dark);
 }
 
 .btn-outline:hover {
-  background: var(--white);
-  color: var(--heading);
+  background: var(--blue-strong);
+  color: var(--white);
 }
 
 .card {

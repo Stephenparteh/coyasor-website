@@ -30,3 +30,14 @@ export const programs = [
   deadline: 'To be announced', // TODO
   ...program,
 }))
+
+// "Applications open" line for the Home hero. Returns null when no program is open.
+// The form builder / CMS can pass its own list.
+export const getApplicationNotice = (list = programs) => {
+  const open = list.find((program) => program.status === 'open')
+  if (!open) return null
+  return {
+    text: `Applications open: ${open.title}, closes ${open.deadline}`,
+    to: `/programs/${open.slug}`,
+  }
+}
