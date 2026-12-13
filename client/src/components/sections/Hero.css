@@ -1,6 +1,22 @@
 .hero {
-  padding-block: clamp(2rem, 6vw, 5rem);
-  background: var(--white);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: min(88vh, 720px);
+  padding-block: clamp(3rem, 6vw, 5rem);
+  scroll-margin-top: var(--header-height);
+  /* Flat overlay on mobile, where the text is stacked over the whole width. */
+  background-image:
+    linear-gradient(rgb(var(--hero-overlay-rgb) / 82%), rgb(var(--hero-overlay-rgb) / 82%)),
+    var(--hero-image);
+  background-size: cover;
+  background-position: center 40%;
+  background-color: rgb(var(--hero-overlay-rgb));
+  color: var(--white);
+}
+
+.hero :focus-visible {
+  outline-color: var(--white);
 }
 
 .hero-grid {
@@ -17,9 +33,10 @@
   font-size: clamp(2rem, 4.5vw, 3.5rem);
   font-weight: 700;
   line-height: 1.1;
+  color: var(--white);
 }
 
-/* The one blue accent. */
+/* Accent bar. */
 .hero-title::after {
   content: '';
   display: block;
@@ -27,14 +44,14 @@
   height: 5px;
   margin-top: 1.25rem;
   border-radius: 3px;
-  background: var(--blue);
+  background: var(--orange);
 }
 
 .hero-subline {
   max-width: 52ch;
   margin-bottom: 2rem;
   font-size: 1.125rem;
-  color: var(--muted);
+  color: rgb(255 255 255 / 88%);
 }
 
 .hero-actions {
@@ -46,6 +63,16 @@
 .hero-notice {
   margin: 1.25rem 0 0;
   font-size: 0.9rem;
+}
+
+.hero-notice a {
+  color: var(--white);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.hero-notice span:first-child {
+  white-space: pre-wrap;
 }
 
 /* Mobile: one wide tile on top, two small tiles under it. */
@@ -60,6 +87,7 @@
   display: block;
   aspect-ratio: 1;
   overflow: hidden;
+  border: 1px solid rgb(255 255 255 / 25%);
   border-radius: 16px;
   background: var(--gray-bg);
 }
@@ -71,7 +99,7 @@
 
 /* overflow: hidden on the tile would clip an inner outline, so draw it on the tile itself. */
 .mosaic-tile:focus-visible {
-  outline: 3px solid var(--blue-strong);
+  outline: 3px solid var(--white);
   outline-offset: 3px;
 }
 
@@ -99,6 +127,17 @@
 
 /* Tablet and up: text left, mosaic right with the tall tile spanning both rows. */
 @media (min-width: 40rem) {
+  .hero {
+    background-image:
+      linear-gradient(
+        90deg,
+        rgb(var(--hero-overlay-rgb) / 88%) 0%,
+        rgb(var(--hero-overlay-rgb) / 78%) 55%,
+        rgb(var(--hero-overlay-rgb) / 70%) 100%
+      ),
+      var(--hero-image);
+  }
+
   .hero-grid {
     grid-template-columns: minmax(0, 45fr) minmax(0, 55fr);
     gap: 1.5rem;
@@ -144,6 +183,24 @@
 
   .hero-subline {
     font-size: 1.125rem;
+  }
+
+  .hero-notice a {
+    display: flex;
+    white-space: nowrap;
+  }
+
+  /* Only the title shrinks; the words around it stay whole. */
+  .hero-notice a span {
+    flex: none;
+    white-space: pre;
+  }
+
+  .hero-notice a .hero-notice-title {
+    flex: 0 1 auto;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
 
   .mosaic {

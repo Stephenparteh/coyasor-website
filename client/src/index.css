@@ -12,6 +12,7 @@
   --heading: #1e2328;
   --dark: #2d3136;
   --dark-text: #d5d9de;
+  --hero-overlay-rgb: 8 45 76; /* dark brand blue */
 
   --radius: 12px;
   --shadow: 0 6px 24px rgb(20 30 40 / 8%);
@@ -134,13 +135,12 @@ input {
 }
 
 .btn-outline {
-  border-color: var(--blue-strong);
-  color: var(--blue-dark);
+  border-color: var(--white);
+  color: var(--white);
 }
 
 .btn-outline:hover {
-  background: var(--blue-strong);
-  color: var(--white);
+  background: rgb(255 255 255 / 15%);
 }
 
 .card {

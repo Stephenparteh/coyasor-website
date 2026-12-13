@@ -1,5 +1,5 @@
 import { Link } from 'react-router'
-import { programsSection } from '../../data/programs'
+import { formatDeadline, programsSection } from '../../data/programs'
 import './ProgramCard.css'
 
 export default function ProgramCard({ program }) {
@@ -15,7 +15,7 @@ export default function ProgramCard({ program }) {
         </h3>
         <p>{program.summary}</p>
         <p className="program-deadline">
-          {deadlineLabel}: {program.deadline}
+          {deadlineLabel}: {formatDeadline(program.deadline)}
         </p>
         {open ? (
           <Link

@@ -1,7 +1,7 @@
 import { Link, useParams } from 'react-router'
 import usePageMeta from '../hooks/usePageMeta'
 import { pages, programsPage } from '../data/pages'
-import { programs, programsSection } from '../data/programs'
+import { formatDeadline, programs, programsSection } from '../data/programs'
 import PageHeader from '../components/ui/PageHeader'
 import NotFound from './NotFound'
 import './ProgramDetail.css'
@@ -28,7 +28,7 @@ export default function ProgramDetail() {
               <strong>Status:</strong> {programsSection.statusLabels[program.status]}
             </li>
             <li>
-              <strong>{programsPage.deadlineLabel}:</strong> {program.deadline}
+              <strong>{programsPage.deadlineLabel}:</strong> {formatDeadline(program.deadline)}
             </li>
           </ul>
           {program.description.map((text, i) => (

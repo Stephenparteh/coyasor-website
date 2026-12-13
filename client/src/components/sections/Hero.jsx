@@ -4,11 +4,15 @@ import { getApplicationNotice } from '../../data/programs'
 import './Hero.css'
 
 export default function Hero() {
-  const { headline, subline, primary, secondary } = hero
+  const { headline, subline, primary, secondary, background } = hero
   const notice = getApplicationNotice()
 
   return (
-    <section className="hero" aria-labelledby="hero-heading">
+    <section
+      className="hero"
+      aria-labelledby="hero-heading"
+      style={{ '--hero-image': `url("${background.src}")` }}
+    >
       <div className="container hero-grid">
         <div>
           <h1 id="hero-heading" className="hero-title">
@@ -25,7 +29,11 @@ export default function Hero() {
           </div>
           {notice && (
             <p className="hero-notice">
-              <Link to={notice.to}>{notice.text}</Link>
+              <Link to={notice.to} title={`${notice.prefix}${notice.title}${notice.suffix}`}>
+                <span>{notice.prefix}</span>
+                <span className="hero-notice-title">{notice.title}</span>
+                <span>{notice.suffix}</span>
+              </Link>
             </p>
           )}
         </div>
