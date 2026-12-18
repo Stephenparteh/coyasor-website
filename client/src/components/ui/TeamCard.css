@@ -1,32 +1,103 @@
 .team-card {
-  padding-block: 2rem;
-  text-align: center;
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 4 / 5;
+  background: #e3f1f8;
+  border-radius: 16px;
+  box-shadow: 0 6px 20px rgb(8 58 94 / 10%);
 }
 
-.team-card h3 {
-  margin: 1.25rem 0 0.25rem;
+.team-card-photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  background: #e8eaf0;
 }
 
-.team-card p {
-  margin: 0;
-  font-size: 0.95rem;
-}
-
-.team-socials {
+.team-card-initials {
+  position: absolute;
+  inset: 0;
   display: flex;
+  align-items: center;
   justify-content: center;
-  gap: 0.75rem;
-  margin: 1rem 0 0;
+  font-size: clamp(2.5rem, 6vw, 3.5rem);
+  font-weight: 600;
+  color: var(--navy);
+}
+
+.team-card-info {
+  position: absolute;
+  inset: auto 0 0 0;
+  padding: 3rem 1.1rem 1rem;
+  color: #fff;
+  background: linear-gradient(to top, rgb(8 58 94 / 94%) 0%, rgb(8 58 94 / 70%) 55%, transparent 100%);
+}
+
+.team-card-info h2 {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 600;
+  line-height: 1.25;
+  color: #fff;
+}
+
+.team-card-info p {
+  margin: 0.2rem 0 0;
+  font-size: 0.85rem;
+  color: rgb(255 255 255 / 85%);
+}
+
+.team-card-social {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin: 0;
   padding: 0;
   list-style: none;
+  opacity: 0;
+  transform: translateX(0.75rem);
+  transition: opacity 0.25s ease, transform 0.25s ease;
 }
 
-.team-socials a {
+.team-card:hover .team-card-social,
+.team-card:focus-within .team-card-social {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.team-card-social a {
   display: flex;
   align-items: center;
   justify-content: center;
   width: 2.25rem;
   height: 2.25rem;
   border-radius: 50%;
-  background: var(--gray-bg);
+  background: #fff;
+  color: var(--navy);
+  box-shadow: 0 2px 8px rgb(8 58 94 / 20%);
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.team-card-social a:hover,
+.team-card-social a:focus-visible {
+  background: var(--orange, #f5a02a);
+  color: #fff;
+}
+
+.team-card-social svg {
+  width: 1rem;
+  height: 1rem;
+  fill: currentColor;
+}
+
+@media (hover: none) {
+  .team-card-social {
+    opacity: 1;
+    transform: none;
+  }
 }

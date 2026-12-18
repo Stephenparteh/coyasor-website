@@ -49,3 +49,17 @@
   margin: 1rem auto 0;
   font-size: clamp(1rem, 2.2vw, 1.25rem);
 }
+
+
+/* Opt-in (Team page): a navy overlay so the title stays readable over a busy photo. */
+.page-header-navy::after {
+  background: color-mix(in srgb, var(--navy) 60%, transparent);
+}
+
+/* On phones the frame shows almost the whole photo. Zoom in on the top of it so only the backdrop sits behind the title. */
+@media (max-width: 700px) {
+  .page-header-navy img {
+    transform: scale(2.5);
+    transform-origin: 50% 0;
+  }
+}

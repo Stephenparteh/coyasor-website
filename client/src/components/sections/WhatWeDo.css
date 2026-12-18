@@ -1,21 +1,120 @@
-.what-card {
+.what-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2rem;
+}
+
+@media (min-width: 56rem) {
+  .what-layout {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
+    gap: 3rem;
+    align-items: stretch;
+  }
+}
+
+/* Left: flat rows that share the full height, so they line up with the right side */
+.what-list {
   display: flex;
   flex-direction: column;
 }
 
-.what-card h3 {
-  margin: 0 0 0.5rem;
+.what-tab {
+  position: relative;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  min-height: 4.5rem;
+  padding: 1rem 0.5rem 1rem 1.5rem;
+  font: inherit;
+  font-size: 1.2rem;
+  font-weight: 600;
+  text-align: left;
+  color: #6b7c89;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid #dde4ea;
+  border-radius: 0;
+  cursor: pointer;
+  transition: color 0.2s ease, background 0.2s ease;
 }
 
-.what-card p {
+.what-tab:last-child {
+  border-bottom: 0;
+}
+
+.what-tab::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 18%;
+  bottom: 18%;
+  width: 4px;
+  background: var(--orange, #f5a02a);
+  border-radius: 4px;
+  transform: scaleY(0);
+  transition: transform 0.25s ease;
+}
+
+.what-tab:hover {
+  color: var(--navy);
+}
+
+.what-tab.is-active {
+  color: var(--navy);
+  background: #fff;
+}
+
+.what-tab.is-active::before {
+  transform: scaleY(1);
+}
+
+.what-tab:focus-visible {
+  outline: 2px solid #0077b0;
+  outline-offset: -2px;
+}
+
+/* Right: just the photo and the text, no card around it */
+.what-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.what-photo {
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: #e3f1f8;
+  border-radius: 16px;
+  box-shadow: 0 8px 24px rgb(8 58 94 / 12%);
+}
+
+.what-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.what-body {
+  display: flex;
+  flex-direction: column;
+  min-height: 7rem;
+}
+
+.what-body h3 {
+  margin: 0 0 0.5rem;
+  font-size: 1.35rem;
+  color: var(--navy);
+}
+
+.what-body p {
   margin: 0 0 1rem;
 }
 
-/* Pinned to the bottom so the links line up when titles wrap differently. */
 .what-link {
   margin-top: auto;
   font-weight: 600;
-  color: var(--blue-dark);
+  color: var(--blue-dark, #0077b0);
   text-decoration: none;
 }
 

@@ -12,9 +12,9 @@ export default function Team() {
     <>
       <PageHeader title={page.heading} subtitle={page.subtitle} image={page.image} />
       <section className="section" aria-label="Team members">
-        <div className="container">
+        {/* <div className="container">
           <Photo className="team-photo" image={teamSection.image} />
-        </div>
+        </div> */}
         <div className="container grid grid-3">
           {team.map((member) => (
             <TeamCard key={member.name} member={member} />
