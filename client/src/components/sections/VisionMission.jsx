@@ -1,18 +1,22 @@
 import { visionMission } from '../../data/about'
-import SectionHeading from '../ui/SectionHeading'
 import './VisionMission.css'
 
 export default function VisionMission() {
   return (
-    <section className="section section-gray" aria-label="Vision and mission">
-      <div className="container vision-grid">
-        {visionMission.map((item) => (
-          <article key={item.heading} className="card vision-card">
-            <SectionHeading heading={item.heading} align="left" />
+    <section aria-label="Vision and mission">
+      {visionMission.map((item, index) => (
+        <article
+          key={item.heading}
+          className={`vm-band ${index % 2 === 0 ? 'vm-dark' : 'vm-light'}`}
+        >
+          <div className="container vm-inner">
+            <div className="vm-title">
+              <h2>{item.heading}</h2>
+            </div>
             <p>{item.text}</p>
-          </article>
-        ))}
-      </div>
+          </div>
+        </article>
+      ))}
     </section>
   )
 }
