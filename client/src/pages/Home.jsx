@@ -1,5 +1,6 @@
 import usePageMeta from '../hooks/usePageMeta'
 import { pages } from '../data/pages'
+import { showPartners, showTestimonials } from '../data/site'
 import Hero from '../components/sections/Hero'
 import FocusAreas from '../components/sections/FocusAreas'
 import AboutIntro from '../components/sections/AboutIntro'
@@ -26,8 +27,8 @@ export default function Home() {
       <OpenPrograms />
       <Events />
       <TeamPreview />
-      <Testimonials />
-      <Partners />
+      {showTestimonials && <Testimonials />}
+      {showPartners && <Partners />}
       <Newsletter />
     </>
   )

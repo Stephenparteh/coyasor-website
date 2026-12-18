@@ -2,6 +2,7 @@ import { useEffect } from 'react'
 import { Outlet, useLocation } from 'react-router'
 import Navbar from './Navbar'
 import Footer from './Footer'
+import PreviewBanner from './PreviewBanner'
 
 export default function Layout() {
   const { pathname } = useLocation()
@@ -12,6 +13,7 @@ export default function Layout() {
 
   return (
     <>
+      <PreviewBanner />
       <a className="skip-link" href="#main">
         Skip to content
       </a>

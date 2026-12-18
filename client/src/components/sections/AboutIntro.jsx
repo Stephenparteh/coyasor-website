@@ -1,6 +1,7 @@
 import { Link } from 'react-router'
 import { aboutIntro } from '../../data/about'
 import Icon from '../ui/Icon'
+import Photo from '../ui/Photo'
 import SectionHeading from '../ui/SectionHeading'
 import './AboutIntro.css'
 
@@ -9,7 +10,7 @@ export default function AboutIntro() {
   return (
     <section className="section" aria-labelledby="about-heading">
       <div className="container about-grid">
-        <img className="about-image" src={image.src} alt={image.alt} loading="lazy" />
+        <Photo className="about-image" image={image} />
         <div>
           <SectionHeading eyebrow={eyebrow} heading={heading} id="about-heading" align="left" />
           {paragraphs.map((text) => (

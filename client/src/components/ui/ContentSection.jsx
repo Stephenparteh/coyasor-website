@@ -1,3 +1,4 @@
+import Photo from './Photo'
 import SectionHeading from './SectionHeading'
 import './ContentSection.css'
 
@@ -9,7 +10,7 @@ export default function ContentSection({ id, heading, paragraphs, image, reverse
       aria-labelledby={`${id}-heading`}
     >
       <div className="container content-grid">
-        <img className="content-image" src={image.src} alt={image.alt} loading="lazy" />
+        <Photo className="content-image" image={image} />
         <div>
           <SectionHeading heading={heading} id={`${id}-heading`} align="left" />
           {paragraphs.map((text, i) => (

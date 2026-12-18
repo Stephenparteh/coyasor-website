@@ -1,3 +1,13 @@
+.team-photo {
+  width: 100%;
+  max-width: 56rem;
+  aspect-ratio: 16 / 9;
+  margin: 0 auto 2rem;
+  object-fit: cover;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-hover);
+}
+
 .team-more {
   display: inline-block;
   margin-top: 2rem;

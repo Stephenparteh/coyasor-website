@@ -1,4 +1,5 @@
 import { events, eventsSection } from '../../data/events'
+import Photo from '../ui/Photo'
 import SectionHeading from '../ui/SectionHeading'
 import './Events.css'
 
@@ -10,7 +11,7 @@ export default function Events() {
         <div className="grid grid-2 events-grid">
           {events.map((event) => (
             <article key={event.id} className="card">
-              <img className="card-image" src={event.image.src} alt={event.image.alt} loading="lazy" />
+              <Photo className="card-image" image={event.image} />
               <div className="card-body">
                 <h3>{event.title}</h3>
                 <dl className="event-meta">

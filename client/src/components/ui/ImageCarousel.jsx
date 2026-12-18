@@ -1,5 +1,6 @@
 import { useRef, useState } from 'react'
 import { CarouselArrow, CarouselDots } from './CarouselControls'
+import Photo from './Photo'
 import './ImageCarousel.css'
 
 const SWIPE_PX = 40
@@ -27,13 +28,11 @@ export default function ImageCarousel({ images, label = 'Photo gallery' }) {
     >
       <div aria-live="polite">
         {images.map((image, i) => (
-          <img
-            key={i}
+          <Photo
+            key={image.src}
             className={`gallery-slide ${i === index ? 'is-active' : ''}`}
-            src={image.src}
-            alt={image.alt}
-            loading={i === 0 ? 'eager' : 'lazy'}
-            draggable="false"
+            image={image}
+            eager={i === 0}
             role="group"
             aria-roledescription="slide"
             aria-label={`${i + 1} of ${images.length}`}

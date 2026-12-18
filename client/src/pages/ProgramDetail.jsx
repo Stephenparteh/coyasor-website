@@ -19,7 +19,7 @@ export default function ProgramDetail() {
   const open = program.status === 'open'
   return (
     <>
-      <PageHeader title={program.title} subtitle={program.summary} image={program.image} />
+      <PageHeader title={program.title} subtitle={program.summary} image={pages.programs.image} />
       <section className="section">
         <div className="container narrow">
           <Link to="/programs">{programsPage.backLabel}</Link>
@@ -36,8 +36,8 @@ export default function ProgramDetail() {
           ))}
           <div className="card card-body program-apply">
             <h2>{programsPage.applyHeading}</h2>
-            {/* TODO: the form builder will replace this placeholder. */}
-            <p>{open ? programsPage.formPlaceholder : programsPage.closedMessage}</p>
+            {/* TODO: the form builder will replace this message. */}
+            <p>{open ? programsPage.formComingSoon : programsPage.closedMessage}</p>
           </div>
         </div>
       </section>

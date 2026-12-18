@@ -1,5 +1,3 @@
-import { photos } from './images'
-
 export const programsSection = {
   eyebrow: 'Get Involved',
   heading: 'Open Programs',
@@ -10,27 +8,26 @@ export const programsSection = {
 }
 
 const description = [
-  'Placeholder description. Explain what the program is, who can apply and what participants will gain.', // TODO
-  'Placeholder text about the schedule, location and requirements.', // TODO
+  'This is a sample program that shows how a program page will look. Real programs will be added through the admin dashboard.',
 ]
 
-// TODO: placeholders only. The form builder / CMS will supply real programs later.
+// TODO: sample entries only. The form builder / CMS will supply real programs later.
 // status: 'open' | 'closed'
 // deadline: a real date such as '2027-01-30', otherwise any text such as 'To be announced'.
-export const programs = [
-  { status: 'open', image: photos.team },
-  { status: 'open', image: photos.summit },
-  { status: 'open', image: photos.training },
-  { status: 'closed', image: photos.summit },
-].map((program, i) => ({
-  id: `program-${i + 1}`,
-  slug: `program-${i + 1}`,
-  title: `Program ${i + 1} (placeholder)`, // TODO
-  summary: 'A short description of this program and who can apply.', // TODO
-  description,
-  deadline: 'To be announced', // TODO
-  ...program,
-}))
+// sample: true marks an example entry; it is left out of the "Applications open" notice on Home.
+// image: optional. Sample cards have none, so no photo repeats on the Home page.
+export const programs = [{ status: 'open' }, { status: 'open' }, { status: 'open' }, { status: 'closed' }].map(
+  (program, i) => ({
+    id: `program-${i + 1}`,
+    slug: `program-${i + 1}`,
+    title: `Sample program ${i + 1}`,
+    summary: 'An example entry showing how a program is listed on the site.',
+    description,
+    deadline: 'To be announced', // TODO
+    sample: true,
+    ...program,
+  }),
+)
 
 const MONTHS = [
   'january', 'february', 'march', 'april', 'may', 'june',
@@ -66,7 +63,7 @@ export const formatDeadline = (deadline) => {
 // "Applications open" line for the Home hero. Returns null when no program is open.
 // The form builder / CMS can pass its own list.
 export const getApplicationNotice = (list = programs) => {
-  const open = list.find((program) => program.status === 'open')
+  const open = list.find((program) => program.status === 'open' && !program.sample)
   if (!open) return null
   return {
     prefix: 'Applications open: ',

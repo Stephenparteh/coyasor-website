@@ -11,6 +11,13 @@ export const site = {
   copyright: '© 2026 COYASOR | Website by Stephen Parteh',
 }
 
+// Preview switches. Turn a section on when it has real content; remove the banner at launch.
+export const showPreviewBanner = true
+export const showTestimonials = false // TODO: needs real quotes
+export const showPartners = false // TODO: needs real partner logos and names
+
+export const previewBanner = 'Preview version: photos and text are still being added'
+
 export const thematicLinks = themes.map(({ title, path }) => ({ label: title, to: path }))
 
 export const navLinks = [

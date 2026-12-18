@@ -48,6 +48,8 @@ body {
 img {
   display: block;
   max-width: 100%;
+  /* The height attribute only reserves space; the CSS aspect ratio sets the real height. */
+  height: auto;
 }
 
 h1,
@@ -226,4 +228,12 @@ input {
   margin: 0;
   color: var(--heading);
   font-weight: 500;
+}
+
+.sample-note {
+  margin: 0 0 2rem;
+  padding: 0.75rem 1rem;
+  border-left: 4px solid var(--orange);
+  background: var(--gray-bg);
+  font-size: 0.95rem;
 }

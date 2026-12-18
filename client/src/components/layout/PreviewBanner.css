@@ -1,0 +1,42 @@
+.preview-banner {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.25rem 3rem;
+  background: var(--heading);
+  color: var(--white);
+  font-size: 0.8rem;
+  line-height: 1.4;
+  text-align: center;
+}
+
+.preview-banner p {
+  margin: 0;
+}
+
+.preview-banner button {
+  position: absolute;
+  top: 50%;
+  right: 0.25rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  border: 0;
+  background: none;
+  color: var(--white);
+  cursor: pointer;
+  transform: translateY(-50%);
+}
+
+.preview-banner :focus-visible {
+  outline-color: var(--white);
+}
+
+@media (min-width: 40rem) {
+  .preview-banner {
+    font-size: 0.85rem;
+  }
+}

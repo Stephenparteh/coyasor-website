@@ -1,5 +1,6 @@
 import { Link } from 'react-router'
 import { formatDeadline, programsSection } from '../../data/programs'
+import Photo from './Photo'
 import './ProgramCard.css'
 
 export default function ProgramCard({ program }) {
@@ -7,7 +8,7 @@ export default function ProgramCard({ program }) {
   const open = program.status === 'open'
   return (
     <article className="card program-card">
-      <img className="card-image" src={program.image.src} alt="" loading="lazy" />
+      {program.image && <Photo className="card-image" image={program.image} />}
       <div className="card-body">
         <p className={`program-status program-status-${program.status}`}>{statusLabels[program.status]}</p>
         <h3>

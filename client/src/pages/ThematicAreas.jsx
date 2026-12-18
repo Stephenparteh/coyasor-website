@@ -3,6 +3,7 @@ import usePageMeta from '../hooks/usePageMeta'
 import { pages } from '../data/pages'
 import { themes } from '../data/themes'
 import PageHeader from '../components/ui/PageHeader'
+import Photo from '../components/ui/Photo'
 
 export default function ThematicAreas() {
   const page = pages.thematicAreas
@@ -14,7 +15,7 @@ export default function ThematicAreas() {
         <div className="container grid grid-2">
           {themes.map((theme) => (
             <article key={theme.slug} className="card">
-              <img className="card-image" src={theme.image.src} alt="" loading="lazy" />
+              <Photo className="card-image" image={theme.image} />
               <div className="card-body">
                 <h2 className="card-title">
                   <Link to={theme.path}>{theme.title}</Link>

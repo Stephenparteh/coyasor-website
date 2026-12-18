@@ -18,7 +18,7 @@ export const aboutIntro = {
     'Integrity and accountability',
   ],
   button: { label: 'Discover more', to: '/overview' },
-  image: photos.team,
+  image: photos.summitGroup,
 }
 
 export const callToAction = {
