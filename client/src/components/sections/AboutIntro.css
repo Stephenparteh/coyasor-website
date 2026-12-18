@@ -1,3 +1,4 @@
+/* ---------- Home: short centered intro ---------- */
 .about-center {
   display: flex;
   flex-direction: column;
@@ -8,9 +9,6 @@
   max-width: 40rem;
   margin: 0 auto 32px;
 }
-.about-intro p:last-child {
-  margin-bottom: 0;
-}
 .about-image {
   width: 100%;
   max-width: 900px;
@@ -20,6 +18,33 @@
   border-radius: var(--radius);
   overflow: hidden;
 }
+
+/* ---------- About: wide photo, then two text columns ---------- */
+.about-image.about-image-wide {
+  display: block;
+  max-width: none;
+  aspect-ratio: 11 / 5;
+  margin: 0 0 2rem;
+}
+.about-columns {
+  display: grid;
+  gap: 1.25rem;
+  text-align: left;
+}
+.about-columns p {
+  margin: 0;
+}
+
+@media (min-width: 52rem) {
+  .about-columns {
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+  }
+}
+
 @media (max-width: 700px) {
-  .about-image { aspect-ratio: 4 / 3; }
+  .about-image,
+  .about-image.about-image-wide {
+    aspect-ratio: 4 / 3;
+  }
 }

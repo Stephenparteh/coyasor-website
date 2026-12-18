@@ -4,6 +4,9 @@ import PageHeader from '../components/ui/PageHeader'
 import AboutIntro from '../components/sections/AboutIntro'
 import Pillars from '../components/sections/Pillars'
 import VisionMission from '../components/sections/VisionMission'
+import WhatWeDo from '../components/sections/WhatWeDo'
+import Stats from '../components/sections/Stats'
+import CallToAction from '../components/sections/CallToAction'
 
 export default function About() {
   const page = pages.about
@@ -12,8 +15,11 @@ export default function About() {
     <>
       <PageHeader title={page.heading} subtitle={page.subtitle} image={page.image} />
       <AboutIntro full />
-      <Pillars />
       <VisionMission />
+      <WhatWeDo />
+      <Stats />
+      <Pillars />
+      <CallToAction />
     </>
   )
 }

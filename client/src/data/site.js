@@ -23,7 +23,6 @@ export const thematicLinks = themes.map(({ title, path }) => ({ label: title, to
 export const navLinks = [
   { label: 'Home', to: '/' },
   { label: 'About', to: '/about', children: [
-      { label: 'Overview', to: '/overview' },
       { label: 'Team', to: '/team' },
     ] },
   { label: 'Thematic Areas', to: '/thematic-areas', children: thematicLinks },

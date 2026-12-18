@@ -68,11 +68,11 @@ export const photos = {
     headerPosition: '50% 26%',
   },
   welcome: {
-    src: '/images/coyasor-welcome.webp',
-    alt: 'Delegates and organizers gathered for a group photo at the Thinkers Youth Summit',
+    src: '/images/coyasor-welcome2.webp',
+    alt: 'Delegates and organizers posing together for a group photo at the Thinkers Youth Summit',
     width: 1600,
-    height: 947,
-    position: '50% 25%',
+    height: 1066,
+    position: '50% 60%',
   },
   // Focus-card photos (Home "Our Focus"). Cards are square, so only the sides are cropped.
   focusDiplomacy: {

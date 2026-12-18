@@ -22,7 +22,3 @@
   color: #0077b0;
   flex-shrink: 0;
 }
-/* Follows the white welcome section, whose bottom padding already gives the gap. */
-.pillars-section {
-  padding-top: 0;
-}

@@ -6,7 +6,7 @@ import './Pillars.css'
 export default function Pillars() {
   const { heading, pillars } = pillarsSection
   return (
-    <section className="section pillars-section" aria-labelledby="pillars-heading">
+    <section className="section section-gray" aria-labelledby="pillars-heading">
       <div className="container center">
         <SectionHeading heading={heading} id="pillars-heading" />
         <ul className="pillars">

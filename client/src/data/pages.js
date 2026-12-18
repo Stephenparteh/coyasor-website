@@ -14,7 +14,8 @@ export const pages = {
       'Learn about COYASOR, founded in 2018 to foster positive change in Liberia and across Africa, and the pillars it is built on.',
     heading: 'About COYASOR',
     subtitle: 'Our story, our pillars, our vision and mission',
-    image: photos.circleLawnWide,
+    // Crop to the backdrop at the top of the photo so the title does not sit over faces.
+    image: { ...photos.circleLawnWide, headerPosition: '50% 0%' },
   },
   overview: {
     title: 'Overview | COYASOR Liberia',

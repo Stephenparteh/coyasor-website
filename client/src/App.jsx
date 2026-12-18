@@ -6,7 +6,6 @@ import Contact from './pages/Contact'
 import Donate from './pages/Donate'
 import Home from './pages/Home'
 import NotFound from './pages/NotFound'
-import Overview from './pages/Overview'
 import ProgramDetail from './pages/ProgramDetail'
 import Programs from './pages/Programs'
 import Team from './pages/Team'
@@ -19,7 +18,7 @@ export default function App() {
       <Route element={<Layout />}>
         <Route index element={<Home />} />
         <Route path="about" element={<About />} />
-        <Route path="overview" element={<Overview />} />
+        <Route path="overview" element={<Navigate to="/about" replace />} />
         <Route path="thematic-areas" element={<ThematicAreas />} />
         {themes.map((theme) => (
           <Route key={theme.slug} path={theme.path.slice(1)} element={<ThemePage theme={theme} />} />

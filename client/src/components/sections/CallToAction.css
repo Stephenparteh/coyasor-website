@@ -1,5 +1,5 @@
-.cta {
-  /* follows the white Open Programs section, which already supplies the gap */
+/* Only when it follows another white section, whose bottom padding already supplies the gap. */
+.section:not(.section-gray) + .cta {
   padding-top: 0;
 }
 .cta-card {

@@ -8,8 +8,14 @@ export const aboutIntro = {
   ],
   intro:
     "A youth-led organization, founded in 2018, building a better Liberia and Africa through diplomacy, democracy, climate action and empowerment.",
-  button: { label: "Discover more", to: "/overview" },
+  button: { label: "Discover more", to: "/about" },
   image: photos.welcome,
+};
+
+// Text-only cards on the About page. Titles, subtitles and links come from data/themes.js.
+export const whatWeDo = {
+  heading: "What we do",
+  linkLabel: "Learn more",
 };
 
 export const pillarsSection = {
