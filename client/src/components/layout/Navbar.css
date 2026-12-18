@@ -197,24 +197,23 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
   white-space: nowrap;
 }
 
-/* ---------- dropdown cards (desktop) ---------- */
+/* ---------- dropdown: a plain list of links (desktop) ---------- */
 .navbar-submenu {
   position: absolute;
   top: 100%;
   left: 0;
   z-index: 10;
-  min-width: 220px;
+  min-width: 250px;
   margin: 4px 0 0;
-  padding: 8px;
+  padding: 6px;
   list-style: none;
   background: #fff;
   border: 1px solid var(--nb-line);
-  border-radius: 12px;
-  box-shadow: 0 14px 36px rgba(8, 45, 76, 0.16);
+  border-radius: 8px;
+  box-shadow: 0 10px 28px rgba(8, 45, 76, 0.14);
   opacity: 0;
   visibility: hidden;
   transform: translateY(6px);
@@ -226,7 +225,7 @@
   transform: none;
   transition: opacity 0.18s ease, transform 0.18s ease;
 }
-/* invisible bridge so the card doesn't close while the pointer crosses the gap */
+/* invisible bridge so the list doesn't close while the pointer crosses the gap */
 .navbar-submenu::after {
   content: '';
   position: absolute;
@@ -235,41 +234,14 @@
   top: -12px;
   height: 12px;
 }
-/* arrow notch */
-.navbar-submenu::before {
-  content: '';
-  position: absolute;
-  top: -6px;
-  left: 28px;
-  width: 10px;
-  height: 10px;
-  background: #fff;
-  border-top: 1px solid var(--nb-line);
-  border-left: 1px solid var(--nb-line);
-  transform: rotate(45deg);
-}
-.navbar-submenu--cards {
-  left: 50%;
-  width: min(520px, calc(100vw - 32px));
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 4px;
-  margin-left: 0;
-  transform: translate(-50%, 6px);
-}
-.navbar-submenu--cards.is-open {
-  transform: translate(-50%, 0);
-}
-.navbar-submenu--cards::before {
-  left: calc(50% - 5px);
-}
 
 .navbar-sublink {
-  display: flex;
-  align-items: flex-start;
-  gap: 12px;
-  padding: 10px 12px;
-  border-radius: 8px;
+  display: block;
+  padding: 10px 14px;
+  border-radius: 6px;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  line-height: 1.3;
   color: var(--nb-ink);
   text-decoration: none;
 }
@@ -279,36 +251,6 @@
 .navbar-sublink.active {
   background: var(--nb-tint);
   box-shadow: inset 3px 0 0 var(--nb-orange);
-}
-.navbar-sublink-icon {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-  width: 36px;
-  height: 36px;
-  border-radius: 10px;
-  background: var(--nb-tint);
-  color: var(--nb-blue);
-}
-.navbar-sublink:hover .navbar-sublink-icon {
-  background: #fff;
-}
-.navbar-sublink-text {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  min-width: 0;
-}
-.navbar-sublink-title {
-  font-size: 0.9375rem;
-  font-weight: 600;
-  line-height: 1.3;
-}
-.navbar-sublink-desc {
-  font-size: 0.8125rem;
-  line-height: 1.4;
-  color: var(--nb-muted);
 }
 
 .skip-link {
@@ -453,9 +395,7 @@
     height: 48px;
   }
 
-  .navbar-submenu,
-  .navbar-submenu--cards,
-  .navbar-submenu--cards.is-open {
+  .navbar-submenu {
     position: static;
     display: none;
     width: auto;
@@ -474,21 +414,14 @@
   .navbar-submenu.is-open {
     display: block;
   }
-  .navbar-submenu::before,
   .navbar-submenu::after {
     display: none;
   }
   .navbar-sublink {
+    display: flex;
     align-items: center;
     padding: 12px 8px;
     min-height: 48px;
-  }
-  .navbar-sublink-icon {
-    width: 32px;
-    height: 32px;
-  }
-  .navbar-sublink-desc {
-    display: none;
   }
 
   .navbar-donate {

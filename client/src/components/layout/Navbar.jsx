@@ -12,23 +12,8 @@ const TOPBAR = {
 // Social links render only when a real URL exists. Shape: [{ label: 'Facebook', url: 'https://...' }]
 const SOCIALS = (site.socials ?? []).filter((s) => s.url)
 
-// One-line descriptions for the Thematic Areas cards (taken from the mission text).
-// A child link in site.js can override this with its own `description`.
-const DESCRIPTIONS = {
-  diplomacy: 'Preparing young people to lead as diplomats.',
-  democracy: 'Advancing democratic values and good governance.',
-  climate: 'Addressing the challenges posed by climate change.',
-  empower: 'Social and economic empowerment for young people.',
-}
-
 const MOBILE_QUERY = '(max-width: 959.98px)'
 const isMobile = () => window.matchMedia(MOBILE_QUERY).matches
-
-function keyFor(child) {
-  const label = child.label.toLowerCase()
-  return Object.keys(DESCRIPTIONS).find((k) => label.includes(k))
-}
-const describe = (child) => child.description ?? DESCRIPTIONS[keyFor(child)] ?? null
 
 function Svg({ children, size = 18, ...rest }) {
   return (
@@ -61,40 +46,6 @@ const MailIcon = (p) => (
     <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
   </Svg>
 )
-const HeartIcon = (p) => (
-  <Svg size={16} {...p}>
-    <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" />
-  </Svg>
-)
-const GlobeIcon = () => (
-  <Svg>
-    <circle cx="12" cy="12" r="10" />
-    <path d="M2 12h20" />
-    <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
-  </Svg>
-)
-const LandmarkIcon = () => (
-  <Svg>
-    <path d="M3 22h18" />
-    <path d="M6 18v-7M10 18v-7M14 18v-7M18 18v-7" />
-    <path d="M12 2 20 7H4z" />
-  </Svg>
-)
-const LeafIcon = () => (
-  <Svg>
-    <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z" />
-    <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12" />
-  </Svg>
-)
-const UsersIcon = () => (
-  <Svg>
-    <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
-    <circle cx="9" cy="7" r="4" />
-    <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
-    <path d="M16 3.13a4 4 0 0 1 0 7.75" />
-  </Svg>
-)
-const CARD_ICONS = { diplomacy: GlobeIcon, democracy: LandmarkIcon, climate: LeafIcon, empower: UsersIcon }
 
 export default function Navbar() {
   const { pathname } = useLocation()
@@ -257,7 +208,6 @@ export default function Navbar() {
                       </li>
                     )
                   }
-                  const rich = link.children.some((c) => describe(c))
                   return (
                     <li
                       key={link.to}
@@ -295,30 +245,14 @@ export default function Navbar() {
                           <Icon name="chevronDown" size={16} />
                         </button>
                       </div>
-                      <ul
-                        className={`navbar-submenu ${rich ? 'navbar-submenu--cards' : ''} ${
-                          openKey === link.to ? 'is-open' : ''
-                        }`}
-                      >
-                        {link.children.map((child) => {
-                          const desc = describe(child)
-                          const CardIcon = CARD_ICONS[keyFor(child)] ?? UsersIcon
-                          return (
-                            <li key={child.to}>
-                              <NavLink to={child.to} className="navbar-sublink" onClick={closeAll}>
-                                {rich && (
-                                  <span className="navbar-sublink-icon">
-                                    <CardIcon />
-                                  </span>
-                                )}
-                                <span className="navbar-sublink-text">
-                                  <span className="navbar-sublink-title">{child.label}</span>
-                                  {desc && <span className="navbar-sublink-desc">{desc}</span>}
-                                </span>
-                              </NavLink>
-                            </li>
-                          )
-                        })}
+                      <ul className={`navbar-submenu ${openKey === link.to ? 'is-open' : ''}`}>
+                        {link.children.map((child) => (
+                          <li key={child.to}>
+                            <NavLink to={child.to} className="navbar-sublink" onClick={closeAll}>
+                              {child.label}
+                            </NavLink>
+                          </li>
+                        ))}
                       </ul>
                     </li>
                   )
@@ -326,7 +260,6 @@ export default function Navbar() {
               </ul>
 
               <NavLink to={donateLink.to} className="btn btn-primary navbar-donate" onClick={closeAll}>
-                <HeartIcon />
                 {donateLink.label}
               </NavLink>
 
