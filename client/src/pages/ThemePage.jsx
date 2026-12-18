@@ -10,9 +10,12 @@ export default function ThemePage({ theme }) {
   return (
     <>
       <PageHeader title={theme.title} subtitle={theme.subtitle} image={theme.headerImage} />
-      <section className="section">
-        <p className="container narrow theme-intro">{theme.intro}</p>
-      </section>
+      {/* Only shown when it adds something beyond the banner subtitle. */}
+      {theme.intro && (
+        <section className="section">
+          <p className="container narrow theme-intro">{theme.intro}</p>
+        </section>
+      )}
       {theme.sections.map((section, i) => (
         <ContentSection key={section.heading} id={`${theme.slug}-${i}`} {...section} reverse={i % 2 === 0} />
       ))}

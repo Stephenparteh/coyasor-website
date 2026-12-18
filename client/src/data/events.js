@@ -1,7 +1,6 @@
 import { photos } from './images'
 
 export const eventsSection = {
-  eyebrow: 'Events',
   heading: 'Past Events',
 }
 

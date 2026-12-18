@@ -1,34 +1,29 @@
 import { Link } from 'react-router'
 import { aboutIntro } from '../../data/about'
-import Icon from '../ui/Icon'
 import Photo from '../ui/Photo'
 import SectionHeading from '../ui/SectionHeading'
 import './AboutIntro.css'
 
-export default function AboutIntro() {
-  const { eyebrow, heading, paragraphs, pillarsHeading, pillars, button, image } = aboutIntro
+// Home shows the short intro. The About page passes `full` to show the two full paragraphs instead.
+export default function AboutIntro({ full = false }) {
+  const { heading, intro, paragraphs, button, image } = aboutIntro
   return (
     <section className="section" aria-labelledby="about-heading">
-      <div className="container about-grid">
-        <Photo className="about-image" image={image} />
-        <div>
-          <SectionHeading eyebrow={eyebrow} heading={heading} id="about-heading" align="left" />
-          {paragraphs.map((text) => (
-            <p key={text}>{text}</p>
-          ))}
-          <h3 className="about-pillars-heading">{pillarsHeading}</h3>
-          <ul className="about-pillars">
-            {pillars.map((pillar) => (
-              <li key={pillar}>
-                <Icon name="check" size={18} />
-                {pillar}
-              </li>
+      <div className="container about-center">
+        <SectionHeading heading={heading} id="about-heading" />
+        {full ? (
+          <div className="about-intro">
+            {paragraphs.map((text) => (
+              <p key={text}>{text}</p>
             ))}
-          </ul>
-          <Link className="btn btn-primary" to={button.to}>
-            {button.label}
-          </Link>
-        </div>
+          </div>
+        ) : (
+          <p className="about-intro">{intro}</p>
+        )}
+        <Photo className="about-image" image={image} />
+        <Link className="btn btn-primary" to={button.to}>
+          {button.label}
+        </Link>
       </div>
     </section>
   )

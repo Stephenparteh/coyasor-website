@@ -1,5 +1,4 @@
 export const testimonialsSection = {
-  eyebrow: 'Testimonials',
   heading: 'What They Say About COYASOR',
 }
 

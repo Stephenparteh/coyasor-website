@@ -3,14 +3,26 @@ import { callToAction } from '../../data/about'
 import './CallToAction.css'
 
 export default function CallToAction() {
+  const { heading, text, button, secondaryButton } = callToAction
   return (
     <section className="section cta" aria-labelledby="cta-heading">
-      <div className="container center">
-        <h2 id="cta-heading">{callToAction.heading}</h2>
-        <p>{callToAction.text}</p>
-        <Link className="btn btn-primary" to={callToAction.button.to}>
-          {callToAction.button.label}
-        </Link>
+      <div className="container">
+        <div className="cta-card">
+          <div className="cta-copy">
+            <h2 id="cta-heading">{heading}</h2>
+            <p>{text}</p>
+          </div>
+          <div className="cta-actions">
+            <Link className="btn btn-primary" to={button.to}>
+              {button.label}
+            </Link>
+            {secondaryButton && (
+              <Link className="btn btn-outline" to={secondaryButton.to}>
+                {secondaryButton.label}
+              </Link>
+            )}
+          </div>
+        </div>
       </div>
     </section>
   )

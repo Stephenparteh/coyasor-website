@@ -1,50 +1,25 @@
-.about-grid {
-  display: grid;
-  gap: 2.5rem;
+.about-center {
+  display: flex;
+  flex-direction: column;
   align-items: center;
+  text-align: center;
 }
-
+.about-intro {
+  max-width: 40rem;
+  margin: 0 auto 32px;
+}
+.about-intro p:last-child {
+  margin-bottom: 0;
+}
 .about-image {
   width: 100%;
-  aspect-ratio: 4 / 3;
+  max-width: 900px;
+  aspect-ratio: 2 / 1;
+  margin-bottom: 28px;
   object-fit: cover;
   border-radius: var(--radius);
-  box-shadow: var(--shadow-hover);
+  overflow: hidden;
 }
-
-.about-pillars-heading {
-  margin-top: 1.5rem;
-  font-size: 1rem;
-}
-
-.about-pillars {
-  display: grid;
-  gap: 0.5rem 1.5rem;
-  margin: 0 0 2rem;
-  padding: 0;
-  list-style: none;
-}
-
-.about-pillars li {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-}
-
-.about-pillars svg {
-  flex-shrink: 0;
-  color: var(--blue);
-}
-
-@media (min-width: 34rem) {
-  .about-pillars {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
-
-@media (min-width: 60rem) {
-  .about-grid {
-    grid-template-columns: 1fr 1fr;
-    gap: 4rem;
-  }
+@media (max-width: 700px) {
+  .about-image { aspect-ratio: 4 / 3; }
 }

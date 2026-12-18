@@ -1,5 +1,4 @@
 export const partnersSection = {
-  eyebrow: 'Our Partners',
   heading: 'Who COYASOR Works With',
 }
 

@@ -1,5 +1,5 @@
 .hero {
-  --hero-navy: #083a5e;
+  --hero-navy: var(--navy);
   --hero-orange: #f5a52b;
   --hero-container: 1200px; /* match your .container max-width */
   --hero-pad: max(24px, calc((100vw - var(--hero-container)) / 2 + 24px));

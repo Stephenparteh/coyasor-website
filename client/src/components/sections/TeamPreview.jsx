@@ -6,11 +6,11 @@ import TeamCard from '../ui/TeamCard'
 import './TeamPreview.css'
 
 export default function TeamPreview() {
-  const { eyebrow, heading, link, previewCount, image } = teamSection
+  const { heading, link, previewCount, image } = teamSection
   return (
     <section className="section" aria-labelledby="team-heading">
       <div className="container center">
-        <SectionHeading eyebrow={eyebrow} heading={heading} id="team-heading" />
+        <SectionHeading heading={heading} id="team-heading" />
         <Photo className="team-photo" image={image} />
         <div className="grid grid-3">
           {team.slice(0, previewCount).map((member) => (

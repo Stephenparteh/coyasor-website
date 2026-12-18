@@ -28,7 +28,6 @@ export const navLinks = [
     ] },
   { label: 'Thematic Areas', to: '/thematic-areas', children: thematicLinks },
   { label: 'Programs', to: '/programs' },
-  { label: 'Team', to: '/team' },
   { label: 'Contact', to: '/contact' },
 ]
 
@@ -37,5 +36,10 @@ export const donateLink = { label: 'Donate', to: '/payment' }
 export const footer = {
   quickLinksHeading: 'Quick Links',
   contactHeading: 'Contact Us',
-  quickLinks: [...navLinks.map(({ label, to }) => ({ label, to })), donateLink],
+  // Team lives under the About dropdown in the nav, so it is listed here explicitly
+  quickLinks: [
+    ...navLinks.map(({ label, to }) => ({ label, to })),
+    { label: 'Team', to: '/team' },
+    donateLink,
+  ],
 }

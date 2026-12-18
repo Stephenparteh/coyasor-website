@@ -1,0 +1,28 @@
+.pillars {
+  list-style: none;
+  padding: 0;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  max-width: 760px;
+}
+.pillars li {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  font-size: 0.9rem;
+  background: #fff;
+  border: 1px solid #dde4ea;
+  border-radius: var(--radius-btn);
+}
+.pillars li svg {
+  color: #0077b0;
+  flex-shrink: 0;
+}
+/* Follows the white welcome section, whose bottom padding already gives the gap. */
+.pillars-section {
+  padding-top: 0;
+}

@@ -7,8 +7,8 @@ export default function VisionMission() {
     <section className="section section-gray" aria-label="Vision and mission">
       <div className="container vision-grid">
         {visionMission.map((item) => (
-          <article key={item.eyebrow} className="card vision-card">
-            <SectionHeading eyebrow={item.eyebrow} heading={item.heading} align="left" />
+          <article key={item.heading} className="card vision-card">
+            <SectionHeading heading={item.heading} align="left" />
             <p>{item.text}</p>
           </article>
         ))}

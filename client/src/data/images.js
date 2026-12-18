@@ -67,4 +67,40 @@ export const photos = {
     position: '50% 30%',
     headerPosition: '50% 26%',
   },
+  welcome: {
+    src: '/images/coyasor-welcome.webp',
+    alt: 'Delegates and organizers gathered for a group photo at the Thinkers Youth Summit',
+    width: 1600,
+    height: 947,
+    position: '50% 25%',
+  },
+  // Focus-card photos (Home "Our Focus"). Cards are square, so only the sides are cropped.
+  focusDiplomacy: {
+    src: '/images/youth-diplomacy-podium.webp',
+    alt: 'A young man in a grey suit speaking at a podium marked TYSMUN, with flags and the Thinkers Youth Summit banner behind him',
+    width: 1600,
+    height: 1228,
+    position: '25% 35%',
+  },
+  focusDemocracy: {
+    src: '/images/democracy-delegates-backdrop.webp',
+    alt: 'Two smiling TYS MUN chairpersons in suits standing in front of the Model United Nations committee backdrop',
+    width: 1600,
+    height: 1066,
+    position: '25% 30%',
+  },
+  focusClimate: {
+    src: '/images/climate-change-delegates-table.webp',
+    alt: 'Two smiling TYS MUN participants sitting side by side at a table with a blue cloth',
+    width: 1600,
+    height: 1017,
+    position: '45% 40%',
+  },
+  focusEmpowerment: {
+    src: '/images/empowerment-youth-blue-shirts.webp',
+    alt: 'A group of young delegates in blue TYS MUN T-shirts smiling and posing close together',
+    width: 1600,
+    height: 1066,
+    position: '42% 30%',
+  },
 }

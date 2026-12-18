@@ -8,8 +8,6 @@ import CallToAction from '../components/sections/CallToAction'
 import VisionMission from '../components/sections/VisionMission'
 import Stats from '../components/sections/Stats'
 import OpenPrograms from '../components/sections/OpenPrograms'
-import Events from '../components/sections/Events'
-import TeamPreview from '../components/sections/TeamPreview'
 import Testimonials from '../components/sections/Testimonials'
 import Partners from '../components/sections/Partners'
 import Newsletter from '../components/sections/Newsletter'
@@ -21,12 +19,10 @@ export default function Home() {
       <Hero />
       <FocusAreas />
       <AboutIntro />
-      <CallToAction />
       <VisionMission />
       <Stats />
       <OpenPrograms />
-      <Events />
-      <TeamPreview />
+      <CallToAction />
       {showTestimonials && <Testimonials />}
       {showPartners && <Partners />}
       <Newsletter />

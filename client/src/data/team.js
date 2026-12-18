@@ -1,7 +1,6 @@
 import { photos } from './images'
 
 export const teamSection = {
-  eyebrow: 'Our Team',
   heading: 'Meet Our Team',
   link: { label: 'Meet the full team', to: '/team' },
   previewCount: 3,

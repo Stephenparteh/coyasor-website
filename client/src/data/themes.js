@@ -18,7 +18,6 @@ export const themes = [
     summary: 'Empowering young people as diplomats.',
     image: photos.blueShirts,
     headerImage: photos.organizersFour,
-    intro: 'Empowering young people as diplomats.',
     sections: [], // TODO: real section text
     gallery: [photos.blueShirts, photos.organizersTrio, photos.circleLawnWide, photos.summitGroup, photos.seatedLawn],
   },
@@ -47,7 +46,6 @@ export const themes = [
     summary: 'Addressing the challenges posed by climate change.',
     image: photos.seatedLawn, // TODO: replace with real photo
     headerImage: photos.circleLawnWide, // TODO: replace with real photo
-    intro: 'Addressing the challenges posed by climate change.',
     sections: [], // TODO: real section text
     // TODO: replace with real photo
     gallery: [photos.membersLawn, photos.seatedLawn, photos.blueShirts, photos.organizersFour],

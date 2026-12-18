@@ -1,5 +1,4 @@
 export const programsSection = {
-  eyebrow: 'Get Involved',
   heading: 'Open Programs',
   applyLabel: 'Apply',
   closedLabel: 'Closed',
