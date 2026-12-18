@@ -4,7 +4,7 @@ export const hero = {
   subline:
     "COYASOR trains and connects young people in diplomacy, democracy, climate action and empowerment.",
   primary: { label: "Apply to a program", to: "/programs" },
-  secondary: { label: "Learn more", to: "/about" },
+  secondary: { label: "Our story", to: "/about" },
   background: {
     src: "/images/tysmun-youth-circle-lawn-wide.webp",
     alt: "Young delegates sitting together on a lawn in front of the Thinkers Youth Summit backdrop",

@@ -20,6 +20,7 @@
   --hero-text-shadow: rgb(var(--hero-overlay-rgb) / 70%);
 
   --radius: 12px;
+  --radius-btn: 6px; /* every button */
   --shadow: 0 6px 24px rgb(20 30 40 / 8%);
   --shadow-hover: 0 12px 32px rgb(20 30 40 / 14%);
   --header-height: 4.5rem;
@@ -124,7 +125,7 @@ input {
   min-height: 2.9rem;
   padding: 0.6rem 1.6rem;
   border: 2px solid transparent;
-  border-radius: 999px;
+  border-radius: var(--radius-btn);
   font-weight: 600;
   text-decoration: none;
   cursor: pointer;
