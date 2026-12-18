@@ -1,0 +1,47 @@
+.theme-intro-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2rem;
+}
+
+@media (min-width: 52rem) {
+  .theme-intro-grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 4rem;
+    align-items: center;
+  }
+}
+
+.theme-intro-figure {
+  margin: 0;
+}
+
+/* Same 16:10 frame as the other photos on the site */
+.theme-intro-photo {
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: #e3f1f8;
+  border-radius: 16px;
+}
+
+.theme-intro-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.theme-intro-figure figcaption {
+  margin-top: 0.6rem;
+  font-size: 0.9rem;
+  color: #5b6c79;
+}
+
+.theme-intro-text p {
+  font-size: 1.05rem;
+  line-height: 1.75;
+}
+
+.theme-intro-text p:last-child {
+  margin-bottom: 0;
+}

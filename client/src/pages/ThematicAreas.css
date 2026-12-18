@@ -1,0 +1,77 @@
+.theme-rows {
+  display: grid;
+  gap: 3rem;
+}
+
+.theme-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.25rem;
+}
+
+@media (min-width: 56rem) {
+  .theme-rows {
+    gap: 4rem;
+  }
+
+  .theme-row {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 4rem;
+    align-items: center;
+  }
+
+  /* Every second row puts the photo on the right */
+  .theme-row.is-flipped .theme-row-photo {
+    order: 2;
+  }
+}
+
+/* Same frame for every photo, so the four rows line up */
+.theme-row-photo {
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: #e3f1f8;
+  border-radius: 16px;
+}
+
+.theme-row-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.theme-row-text h2 {
+  margin: 0 0 1rem;
+  font-size: 1.6rem;
+  color: var(--navy);
+}
+
+.theme-row-text h2 a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.theme-row-text h2::after {
+  content: '';
+  display: block;
+  width: 2.75rem;
+  height: 3px;
+  margin-top: 0.6rem;
+  background: var(--orange, #f5a02a);
+  border-radius: 3px;
+}
+
+.theme-row-text p {
+  margin: 0 0 1rem;
+}
+
+.theme-row-link {
+  font-weight: 600;
+  color: var(--blue-dark, #0077b0);
+  text-decoration: none;
+}
+
+.theme-row-link:hover {
+  text-decoration: underline;
+}

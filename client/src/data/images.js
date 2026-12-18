@@ -67,6 +67,13 @@ export const photos = {
     position: '50% 30%',
     headerPosition: '50% 26%',
   },
+  handsCircle: {
+    src: '/images/coyasor-hands-circle.webp',
+    alt: 'Young COYASOR staff in grey T-shirts sitting in a circle on a lawn, reaching their hands toward the centre',
+    width: 1920,
+    height: 831,
+    position: '50% 50%',
+  },
   welcome: {
     src: '/images/coyasor-welcome2.webp',
     alt: 'Delegates and organizers posing together for a group photo at the Thinkers Youth Summit',
