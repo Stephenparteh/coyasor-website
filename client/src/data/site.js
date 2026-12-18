@@ -15,14 +15,17 @@ export const thematicLinks = themes.map(({ title, path }) => ({ label: title, to
 
 export const navLinks = [
   { label: 'Home', to: '/' },
-  { label: 'About', to: '/about', children: [{ label: 'Overview', to: '/overview' }] },
+  { label: 'About', to: '/about', children: [
+      { label: 'Overview', to: '/overview' },
+      { label: 'Team', to: '/team' },
+    ] },
   { label: 'Thematic Areas', to: '/thematic-areas', children: thematicLinks },
   { label: 'Programs', to: '/programs' },
   { label: 'Team', to: '/team' },
   { label: 'Contact', to: '/contact' },
 ]
 
-export const donateLink = { label: 'Donate', to: '/donate' }
+export const donateLink = { label: 'Donate', to: '/payment' }
 
 export const footer = {
   quickLinksHeading: 'Quick Links',

@@ -1,4 +1,4 @@
-import { Route, Routes } from 'react-router'
+import { Navigate, Route, Routes } from 'react-router'
 import Layout from './components/layout/Layout'
 import { themes } from './data/themes'
 import About from './pages/About'
@@ -27,7 +27,9 @@ export default function App() {
         <Route path="team" element={<Team />} />
         <Route path="programs" element={<Programs />} />
         <Route path="programs/:slug" element={<ProgramDetail />} />
-        <Route path="donate" element={<Donate />} />
+        <Route path="payment" element={<Donate />} />
+        <Route path="payement" element={<Navigate to="/payment" replace />} />
+        <Route path="donate" element={<Navigate to="/payment" replace />} />
         <Route path="contact" element={<Contact />} />
         <Route path="*" element={<NotFound />} />
       </Route>

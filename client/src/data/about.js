@@ -24,7 +24,7 @@ export const aboutIntro = {
 export const callToAction = {
   heading: 'Call To Action',
   text: 'We invite you to join COYASOR in our mission to create a brighter and more equitable future for all. Together, we can empower the youth, promote good governance, address climate change, and foster sustainable development across Africa. Your support and participation are crucial in making this vision a reality.',
-  button: { label: 'Start Donating', to: '/donate' },
+  button: { label: 'Start Donating', to: '/payment' },
 }
 
 export const visionMission = [
