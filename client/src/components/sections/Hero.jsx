@@ -6,14 +6,17 @@ import './Hero.css'
 export default function Hero() {
   const { headline, subline, primary, secondary, background } = hero
   const notice = getApplicationNotice()
+  const variant = hero.variant ?? 'split' // 'split' | 'layered' | 'full'
+  const position =
+    variant === 'full' ? background.positionFull ?? '50% 12%' : background.position ?? '45% 55%'
 
   return (
     <section
-      className="hero"
+      className={`hero hero--${variant}`}
       aria-labelledby="hero-heading"
-      style={{ '--hero-image': `url("${background.src}")` }}
+      style={{ '--hero-pos': position, '--hero-image': `url("${background.src}")` }}
     >
-      <div className="container">
+      <div className="hero-text">
         <h1 id="hero-heading" className="hero-title">
           {headline}
         </h1>
@@ -35,6 +38,17 @@ export default function Hero() {
             </Link>
           </p>
         )}
+      </div>
+
+      <div className="hero-media">
+        <img
+          src={background.src}
+          alt={background.alt ?? ''}
+          width={background.width ?? 1600}
+          height={background.height ?? 1050}
+          fetchPriority="high"
+          decoding="async"
+        />
       </div>
     </section>
   )

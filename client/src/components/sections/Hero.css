@@ -1,135 +1,207 @@
-/* The navbar is sticky but stays in the flow, so the hero starts below it. */
 .hero {
+  --hero-navy: #083a5e;
+  --hero-orange: #f5a52b;
+  --hero-container: 1200px; /* match your .container max-width */
+  --hero-pad: max(24px, calc((100vw - var(--hero-container)) / 2 + 24px));
+  --hero-text-w: 460px;
+
+  position: relative;
   display: flex;
   flex-direction: column;
-  justify-content: flex-end;
-  /* min-height, so very short screens grow the hero instead of clipping the text. */
-  min-height: min(78svh, 600px);
-  padding-bottom: 32px;
-  scroll-margin-top: var(--header-height);
-  background-image:
-    linear-gradient(
-      to top,
-      var(--hero-overlay-bottom) 0%,
-      var(--hero-overlay-middle) 35%,
-      var(--hero-overlay-top) 60%
-    ),
-    linear-gradient(var(--hero-tint), var(--hero-tint)),
-    var(--hero-image);
-  background-size: cover;
-  background-position: 45% center;
-  background-color: rgb(var(--hero-overlay-rgb));
-  color: var(--white);
-  text-shadow: 0 1px 8px var(--hero-text-shadow);
+  background: var(--hero-navy);
+  color: #fff;
+  overflow: hidden;
 }
 
-.hero :focus-visible {
-  outline-color: var(--white);
+/* ---------- text ---------- */
+.hero-text {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 12px 24px 44px;
+  max-width: 40rem;
 }
-
-/* Sizes follow the screen height too, so the text stays below the faces. */
 .hero-title {
-  max-width: 20ch;
-  margin-bottom: 0.5rem;
-  font-size: clamp(1.5rem, min(7.8vw, 3.9svh), 2rem);
+  margin: 0 0 16px;
+  font-size: clamp(2rem, 7.4vw, 2.6rem);
   font-weight: 700;
   line-height: 1.12;
+  letter-spacing: -0.01em;
   text-wrap: balance;
-  color: var(--white);
+  color: #fff;
 }
-
-/* Accent bar. */
-.hero-title::before {
-  content: '';
-  display: block;
-  width: 4rem;
-  height: 5px;
-  margin-bottom: 0.6rem;
-  border-radius: 3px;
-  background: var(--orange);
-}
-
 .hero-subline {
-  max-width: 55ch;
-  margin-bottom: 0.9rem;
-  font-size: 0.875rem;
-  line-height: 1.5;
-  color: rgb(255 255 255 / 90%);
+  margin: 0 0 28px;
+  max-width: 34rem;
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.88);
 }
-
 .hero-actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.6rem;
+  gap: 12px;
 }
-
-/* Both buttons share one row on phones. */
 .hero-actions .btn {
-  flex: 1 1 auto;
-  min-height: 2.75rem;
-  padding: 0.4rem 0.9rem;
-  font-size: 0.875rem;
-  text-shadow: none;
+  flex: 1 1 100%;
+  text-align: center;
+}
+.hero .btn-outline {
+  background: transparent;
+  color: #fff;
+  border: 2px solid rgba(255, 255, 255, 0.9);
+}
+.hero .btn-outline:hover {
+  background: rgba(255, 255, 255, 0.14);
+}
+.hero a:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 3px;
 }
 
 .hero-notice {
-  margin: 0.75rem 0 0;
-  font-size: 0.8rem;
-  line-height: 1.5;
+  margin: 24px 0 0;
 }
-
 .hero-notice a {
-  color: var(--white);
-  text-decoration: underline;
-  text-underline-offset: 3px;
+  display: inline-block;
+  max-width: 100%;
+  padding: 10px 16px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+  font-size: 0.9rem;
+  line-height: 1.45;
+  text-decoration: none;
+}
+.hero-notice a:hover {
+  background: rgba(255, 255, 255, 0.18);
+}
+.hero-notice-title {
+  font-weight: 600;
 }
 
-.hero-notice span:first-child {
-  white-space: pre-wrap;
+/* ---------- photo (shown first on small screens) ---------- */
+.hero-media {
+  order: -1;
+  position: relative;
+  aspect-ratio: 4 / 3;
+  max-height: 60vh;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(to bottom, #000 80%, transparent);
+  mask-image: linear-gradient(to bottom, #000 80%, transparent);
+}
+.hero-media img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: var(--hero-pos);
 }
 
-@media (min-width: 40rem) {
-  .hero {
-    min-height: min(80svh, 680px);
-    padding-bottom: 48px;
-    background-position: center 35%;
-  }
-
-  .hero-title {
-    font-size: clamp(1.75rem, min(4.2vw, 5svh), 3.25rem);
-  }
-
-  .hero-subline {
-    font-size: 1rem;
-  }
-
+@media (min-width: 640px) {
   .hero-actions .btn {
-    flex: none;
-    padding-inline: 1.6rem;
-    font-size: 1rem;
+    flex: 0 0 auto;
   }
-
-  .hero-notice {
-    font-size: 0.9rem;
+  .hero-media {
+    aspect-ratio: 16 / 9;
+  }
+  .hero-text {
+    padding: 8px 32px 56px;
+  }
+  .hero-title {
+    font-size: clamp(2.2rem, 5.4vw, 3rem);
   }
 }
 
-@media (min-width: 64rem) {
-  .hero-notice a {
+/* ---------- desktop: text on solid navy, photo fills the right side ---------- */
+@media (min-width: 1200px) {
+  .hero {
+    display: grid;
+    grid-template-columns: calc(var(--hero-pad) + var(--hero-text-w)) minmax(0, 1fr);
+    min-height: clamp(520px, 70vh, 640px);
+  }
+  .hero-text {
+    max-width: none;
+    padding: 56px 40px 56px var(--hero-pad);
+  }
+  .hero-title {
+    font-size: clamp(2.4rem, 3.3vw, 3.25rem);
+  }
+  .hero-media {
+    order: 0;
+    aspect-ratio: auto;
+    max-height: none;
+    -webkit-mask-image: none;
+    mask-image: none;
+    clip-path: polygon(6% 0, 100% 0, 100% 100%, 0 100%);
+  }
+}
+
+
+/* ---------- variant: layered (blurred, tinted copy of the photo fills the navy side) ---------- */
+@media (min-width: 1200px) {
+  .hero--layered::before,
+  .hero--layered::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+  .hero--layered::before {
+    background: var(--hero-image) center / cover no-repeat;
+    filter: blur(8px) saturate(0.7);
+    transform: scale(1.06);
+  }
+  .hero--layered::after {
+    background: linear-gradient(90deg, rgba(8, 58, 94, 0.96) 0%, rgba(8, 58, 94, 0.9) 50%, rgba(8, 58, 94, 0.8) 100%);
+  }
+  .hero--layered .hero-text,
+  .hero--layered .hero-media {
+    position: relative;
+    z-index: 1;
+  }
+}
+
+/* ---------- variant: full (photo across the whole hero, text on a gradient at the bottom-left) ---------- */
+@media (min-width: 1200px) {
+  .hero--full {
     display: flex;
-    white-space: nowrap;
+    flex-direction: row;
+    align-items: flex-end;
+    min-height: clamp(580px, 80vh, 740px);
   }
-
-  /* Only the title shrinks; the words around it stay whole. */
-  .hero-notice a span {
-    flex: none;
-    white-space: pre;
+  .hero--full .hero-media {
+    position: absolute;
+    inset: 0;
+    clip-path: none;
   }
+  .hero--full::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(to top, rgba(8, 58, 94, 0.94) 0%, rgba(8, 58, 94, 0.8) 28%, rgba(8, 58, 94, 0.25) 56%, rgba(8, 58, 94, 0) 78%),
+      linear-gradient(90deg, rgba(8, 58, 94, 0.55) 0%, rgba(8, 58, 94, 0) 50%);
+  }
+  .hero--full .hero-text {
+    position: relative;
+    z-index: 1;
+    box-sizing: border-box;
+    width: 100%;
+    max-width: none;
+    padding: 0 var(--hero-pad) 56px;
+  }
+  .hero--full .hero-title {
+    max-width: 14em;
+  }
+  .hero--full .hero-subline {
+    max-width: 30rem;
+  }
+}
 
-  .hero-notice a .hero-notice-title {
-    flex: 0 1 auto;
-    min-width: 0;
-    overflow: hidden;
-    text-overflow: ellipsis;
+@media (prefers-reduced-motion: reduce) {
+  .hero * {
+    transition: none;
   }
 }
