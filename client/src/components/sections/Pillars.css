@@ -1,24 +1,72 @@
 .pillars {
   list-style: none;
+  margin: 0;
   padding: 0;
-  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.75rem;
+}
+
+.pillar {
   display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 8px;
-  max-width: 760px;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.5rem;
+  min-height: 7.5rem;
+  padding: 1.1rem 1.25rem;
+  border-radius: 16px;
 }
-.pillars li {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 8px 14px;
+
+.pillar-num {
   font-size: 0.9rem;
-  background: #fff;
-  border: 1px solid #dde4ea;
-  border-radius: var(--radius-btn);
+  font-weight: 600;
+  opacity: 0.7;
 }
-.pillars li svg {
-  color: #0077b0;
-  flex-shrink: 0;
+
+.pillar-name {
+  font-size: 1.2rem;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.pillar-1,
+.pillar-6 {
+  background: var(--navy);
+  color: #fff;
+}
+.pillar-2,
+.pillar-7 {
+  background: var(--orange);
+  color: #1d2b36;
+}
+.pillar-3,
+.pillar-5 {
+  background: #e3f1f8;
+  color: var(--navy);
+}
+.pillar-4 {
+  background: #0077b0;
+  color: #fff;
+}
+
+.pillar-1 .pillar-name {
+  font-size: clamp(1.4rem, 2.4vw, 1.75rem);
+}
+
+@media (min-width: 36rem) {
+  .pillars {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .pillar-1 {
+    grid-column: span 2;
+  }
+}
+
+@media (min-width: 52rem) {
+  .pillars {
+    grid-template-columns: repeat(4, 1fr);
+  }
+  .pillar {
+    min-height: 9rem;
+  }
 }
