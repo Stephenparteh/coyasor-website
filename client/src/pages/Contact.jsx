@@ -6,6 +6,7 @@ import ContactDetails from '../components/ui/ContactDetails'
 import ContactForm from '../components/ui/ContactForm'
 import MapEmbed from '../components/ui/MapEmbed'
 import SectionHeading from '../components/ui/SectionHeading'
+import './Contact.css'
 
 export default function Contact() {
   const page = pages.contact
@@ -13,19 +14,21 @@ export default function Contact() {
   return (
     <>
       <PageHeader title={page.heading} subtitle={page.subtitle} image={page.image} />
-      <section className="section" aria-label="Contact">
-        <div className="container grid grid-2">
-          <div>
+
+      <section className="section section-gray" aria-label="Contact">
+        <div className="container contact-layout">
+          <div className="contact-info">
             <h2>{contactPage.infoHeading}</h2>
             <ContactDetails />
           </div>
-          <div>
+          <div className="contact-card">
             <h2>{contactPage.formHeading}</h2>
             <ContactForm />
           </div>
         </div>
       </section>
-      <section className="section section-gray" aria-labelledby="map-heading">
+
+      <section className="section" aria-labelledby="map-heading">
         <div className="container">
           <SectionHeading heading={contactPage.mapHeading} id="map-heading" />
           <MapEmbed />

@@ -1,0 +1,164 @@
+.donate-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2.5rem;
+}
+
+@media (min-width: 56rem) {
+  .donate-layout {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 4rem;
+    align-items: start;
+  }
+}
+
+.donate-appeal h2,
+.donate-give h2 {
+  margin-top: 0;
+  font-size: 1.35rem;
+  color: var(--navy);
+}
+
+.donate-appeal h2::after,
+.donate-give h2::after {
+  content: '';
+  display: block;
+  width: 2.75rem;
+  height: 3px;
+  margin-top: 0.6rem;
+  background: var(--orange, #f5a02a);
+  border-radius: 3px;
+}
+
+.donate-photo {
+  aspect-ratio: 16 / 10;
+  margin-top: 1.5rem;
+  overflow: hidden;
+  background: #e3f1f8;
+  border-radius: 16px;
+}
+
+.donate-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Payment method tabs */
+.give-tabs {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(6.5rem, 1fr));
+  gap: 0.5rem;
+  margin-top: 1.25rem;
+}
+
+.give-tab {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.85rem 0.5rem;
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #4a5b68;
+  background: #fff;
+  border: 1px solid #dde4ea;
+  border-radius: var(--radius-btn, 6px);
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.give-tab svg {
+  width: 1.5rem;
+  height: 1.5rem;
+  fill: none;
+  stroke: #0077b0;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.give-tab:hover {
+  background: #e3f1f8;
+}
+
+.give-tab.is-active {
+  color: #fff;
+  background: var(--navy);
+  border-color: var(--navy);
+}
+
+.give-tab.is-active svg {
+  stroke: var(--orange, #f5a02a);
+}
+
+.give-tab:focus-visible {
+  outline: 2px solid #0077b0;
+  outline-offset: 2px;
+}
+
+/* Fixed height, so the section does not jump between methods */
+.give-panel {
+  min-height: 13.5rem;
+  margin-top: 0.5rem;
+}
+
+.give-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.give-list li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.85rem 0;
+  border-bottom: 1px solid #dde4ea;
+}
+
+.give-label {
+  display: block;
+  font-size: 0.85rem;
+  color: #5b6c79;
+}
+
+.give-value {
+  display: block;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--navy);
+  overflow-wrap: anywhere;
+}
+
+.give-value.is-pending {
+  font-weight: 400;
+  color: #6b7c89;
+}
+
+.donate-give .btn {
+  margin-top: 1rem;
+}
+
+.copy-btn {
+  flex: none;
+  padding: 0.35rem 0.9rem;
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #0077b0;
+  background: transparent;
+  border: 1px solid #0077b0;
+  border-radius: var(--radius-btn, 6px);
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.copy-btn:hover,
+.copy-btn:focus-visible {
+  color: #fff;
+  background: #0077b0;
+}

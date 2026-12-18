@@ -1,11 +1,18 @@
 .contact-form {
   display: grid;
-  gap: 1.25rem;
+  gap: 1.5rem;
+}
+
+.field-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+  gap: 1.5rem;
 }
 
 .field label {
   display: block;
-  margin-bottom: 0.25rem;
+  margin-bottom: 0.15rem;
+  font-size: 0.9rem;
   font-weight: 500;
   color: var(--heading);
 }
@@ -13,15 +20,35 @@
 .field input,
 .field textarea {
   width: 100%;
-  padding: 0.7rem 1rem;
-  border: 1px solid #8a919a;
-  border-radius: 8px;
-  background: var(--white);
+  padding: 0.7rem 0;
+  font: inherit;
   color: var(--heading);
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid #8a919a;
+  border-radius: 0;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.field input::placeholder,
+.field textarea::placeholder {
+  color: #8a97a2;
+}
+
+.field input:focus,
+.field textarea:focus {
+  outline: none;
+  border-bottom-color: #0077b0;
+  box-shadow: 0 1px 0 0 #0077b0;
+}
+
+.field textarea {
+  resize: vertical;
 }
 
 .field [aria-invalid='true'] {
-  border-color: #b3261e;
+  border-bottom-color: #b3261e;
+  box-shadow: 0 1px 0 0 #b3261e;
 }
 
 .field-error {
@@ -32,8 +59,10 @@
 
 .contact-form .btn {
   justify-self: start;
+  margin-top: 0.5rem;
 }
 
 .contact-success h3 {
+  margin-top: 0;
   color: var(--blue-dark);
 }

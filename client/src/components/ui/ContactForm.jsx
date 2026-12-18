@@ -40,7 +40,7 @@ export default function ContactForm() {
 
   if (sent) {
     return (
-      <div className="card card-body contact-success" role="status">
+      <div className="contact-success" role="status">
         <h3>{contactPage.successTitle}</h3>
         <p>{contactPage.successNotice}</p>
         <p>
@@ -53,32 +53,40 @@ export default function ContactForm() {
     )
   }
 
+  const renderField = (field) => {
+    const Control = field === 'message' ? 'textarea' : 'input'
+    return (
+      <div key={field} className="field">
+        <label htmlFor={`contact-${field}`}>{contactPage.fields[field]}</label>
+        <Control
+          id={`contact-${field}`}
+          name={field}
+          placeholder={contactPage.placeholders[field]}
+          value={values[field]}
+          onChange={update(field)}
+          required
+          aria-invalid={Boolean(errors[field])}
+          aria-describedby={errors[field] ? `contact-${field}-error` : undefined}
+          {...(field === 'message' ? { rows: 4 } : { type: field === 'email' ? 'email' : 'text' })}
+          autoComplete={{ name: 'name', email: 'email' }[field]}
+        />
+        {errors[field] && (
+          <p className="field-error" id={`contact-${field}-error`}>
+            {errors[field]}
+          </p>
+        )}
+      </div>
+    )
+  }
+
   return (
     <form className="contact-form" onSubmit={handleSubmit} noValidate>
-      {['name', 'email', 'subject', 'message'].map((field) => {
-        const Control = field === 'message' ? 'textarea' : 'input'
-        return (
-          <div key={field} className="field">
-            <label htmlFor={`contact-${field}`}>{contactPage.fields[field]}</label>
-            <Control
-              id={`contact-${field}`}
-              name={field}
-              value={values[field]}
-              onChange={update(field)}
-              required
-              aria-invalid={Boolean(errors[field])}
-              aria-describedby={errors[field] ? `contact-${field}-error` : undefined}
-              {...(field === 'message' ? { rows: 6 } : { type: field === 'email' ? 'email' : 'text' })}
-              autoComplete={{ name: 'name', email: 'email' }[field]}
-            />
-            {errors[field] && (
-              <p className="field-error" id={`contact-${field}-error`}>
-                {errors[field]}
-              </p>
-            )}
-          </div>
-        )
-      })}
+      <div className="field-row">
+        {renderField('name')}
+        {renderField('email')}
+      </div>
+      {renderField('subject')}
+      {renderField('message')}
       <button type="submit" className="btn btn-primary">
         {contactPage.submit}
       </button>
