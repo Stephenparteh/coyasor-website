@@ -18,22 +18,38 @@
   color: var(--blue-dark);
 }
 
+.program-media {
+  position: relative;
+}
+
+.program-media .card-image {
+  display: block;
+}
+
+/* Closed programs keep their photo, slightly dimmed. */
+.program-photo-closed {
+  opacity: 0.6;
+}
+
+/* White pill on the photo so the badge reads on any picture. */
 .program-status {
-  align-self: flex-start;
-  margin: 0 0 0.75rem;
-  padding: 0.1rem 0.75rem;
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  margin: 0;
+  padding: 0.15rem 0.75rem;
   border-radius: 999px;
+  background: var(--white);
   font-size: 0.8rem;
   font-weight: 600;
+  box-shadow: 0 1px 4px rgb(0 0 0 / 20%);
 }
 
 .program-status-open {
-  background: #dff3e4;
   color: #1c5a2d;
 }
 
 .program-status-closed {
-  background: var(--gray-bg);
   color: var(--muted);
 }
 

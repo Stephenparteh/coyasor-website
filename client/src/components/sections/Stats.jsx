@@ -24,11 +24,13 @@ function Stat({ value, suffix, label }) {
 export default function Stats() {
   return (
     <section className="stats" aria-label="COYASOR in numbers">
-      <ul className="container stats-list">
-        {stats.map((stat) => (
-          <Stat key={stat.label} {...stat} />
-        ))}
-      </ul>
+      <div className="container">
+        <ul className="stats-card">
+          {stats.map((stat) => (
+            <Stat key={stat.label} {...stat} />
+          ))}
+        </ul>
+      </div>
     </section>
   )
 }

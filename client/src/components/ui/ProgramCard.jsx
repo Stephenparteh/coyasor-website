@@ -1,5 +1,5 @@
 import { Link } from 'react-router'
-import { formatDeadline, programsSection } from '../../data/programs'
+import { defaultProgramImage, formatDeadline, programsSection } from '../../data/programs'
 import Photo from './Photo'
 import './ProgramCard.css'
 
@@ -8,9 +8,14 @@ export default function ProgramCard({ program }) {
   const open = program.status === 'open'
   return (
     <article className="card program-card">
-      {program.image && <Photo className="card-image" image={program.image} />}
-      <div className="card-body">
+      <div className="program-media">
+        <Photo
+          className={`card-image${open ? '' : ' program-photo-closed'}`}
+          image={program.image ?? defaultProgramImage}
+        />
         <p className={`program-status program-status-${program.status}`}>{statusLabels[program.status]}</p>
+      </div>
+      <div className="card-body">
         <h3>
           <Link to={`/programs/${program.slug}`}>{program.title}</Link>
         </h3>

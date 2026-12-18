@@ -10,7 +10,6 @@ import Stats from '../components/sections/Stats'
 import OpenPrograms from '../components/sections/OpenPrograms'
 import Testimonials from '../components/sections/Testimonials'
 import Partners from '../components/sections/Partners'
-import Newsletter from '../components/sections/Newsletter'
 
 export default function Home() {
   usePageMeta(pages.home)
@@ -25,7 +24,6 @@ export default function Home() {
       <CallToAction />
       {showTestimonials && <Testimonials />}
       {showPartners && <Partners />}
-      <Newsletter />
     </>
   )
 }

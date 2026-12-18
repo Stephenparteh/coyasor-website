@@ -1,3 +1,5 @@
+import { photos } from './images'
+
 export const programsSection = {
   heading: 'Open Programs',
   applyLabel: 'Apply',
@@ -14,8 +16,16 @@ const description = [
 // status: 'open' | 'closed'
 // deadline: a real date such as '2027-01-30', otherwise any text such as 'To be announced'.
 // sample: true marks an example entry; it is left out of the "Applications open" notice on Home.
-// image: optional. Sample cards have none, so no photo repeats on the Home page.
-export const programs = [{ status: 'open' }, { status: 'open' }, { status: 'open' }, { status: 'closed' }].map(
+// image: optional { src, alt, position, width, height }. A program without one gets defaultProgramImage.
+// TODO: replace every placeholder photo below with the real program photo from the client.
+export const defaultProgramImage = photos.membersLawn // TODO: replace with the real program photo from the client
+
+export const programs = [
+  { status: 'open', image: { ...photos.organizersFour } }, // TODO: replace with the real program photo from the client
+  { status: 'open', image: { ...photos.organizersTrio, position: '50% 12%' } }, // TODO: replace with the real program photo from the client
+  { status: 'open', image: { ...photos.electionTraining } }, // TODO: replace with the real program photo from the client
+  { status: 'closed' }, // uses defaultProgramImage
+].map(
   (program, i) => ({
     id: `program-${i + 1}`,
     slug: `program-${i + 1}`,

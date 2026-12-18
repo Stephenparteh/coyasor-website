@@ -8,7 +8,9 @@ export default function Footer() {
     <footer className="footer">
       <div className="container footer-grid">
         <div>
-          <img className="footer-logo" src={site.logo.src} alt={site.logo.alt} width="141" height="100" />
+          <div className="footer-logo-tile">
+            <img className="footer-logo" src={site.logo.src} alt={site.logo.alt} width="141" height="100" />
+          </div>
           <address>{site.address}</address>
         </div>
         <nav aria-label="Footer">
@@ -37,6 +39,7 @@ export default function Footer() {
           </ul>
         </div>
       </div>
+
       <p className="container footer-copy">{site.copyright}</p>
     </footer>
   )
