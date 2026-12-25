@@ -22,7 +22,7 @@ export function contentSecurityPolicy(config) {
       defaultSrc: ["'self'"],
       scriptSrc: ["'self'"],
       styleSrc: ["'self'", "'unsafe-inline'"], // React sets a few inline style attributes (image crops)
-      imgSrc: ["'self'", 'data:', 'https://i.ytimg.com'],
+      imgSrc: ["'self'", 'data:', 'blob:', 'https://i.ytimg.com'], // blob: lets the admin preview a chosen photo before upload
       fontSrc: ["'self'", 'data:'],
       connectSrc: ["'self'"],
       frameSrc: ['https://www.youtube-nocookie.com', 'https://www.google.com'],
@@ -95,7 +95,7 @@ export function createApp({ config, db, mailer = createMailer(config) }) {
     if (err instanceof HttpError) return res.status(err.status).json({ error: err.message, fields: err.fields })
     if (err instanceof multer.MulterError) {
       const tooBig = err.code === 'LIMIT_FILE_SIZE'
-      return res.status(tooBig ? 413 : 400).json({ error: tooBig ? 'The image must be 5 MB or smaller.' : 'The upload could not be read.' })
+      return res.status(tooBig ? 413 : 400).json({ error: tooBig ? 'The photo must be 10 MB or smaller.' : 'The upload could not be read.' })
     }
     if (err?.type === 'entity.parse.failed') return res.status(400).json({ error: 'That request could not be read.' })
     if (err?.type === 'entity.too.large') return res.status(413).json({ error: 'That request is too large.' })

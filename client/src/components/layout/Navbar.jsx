@@ -1,16 +1,9 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link, NavLink, useLocation } from 'react-router'
 import { donateLink, navLinks, site } from '../../data/site'
+import { useSite } from '../../hooks/useSiteSettings'
 import Icon from '../ui/Icon'
 import './Navbar.css'
-
-// TODO: move these into /client/src/data/site.js (contact + socials) so a CMS can edit them.
-const TOPBAR = {
-  phone: '+231 880956907',
-  email: 'info@coyasor.org',
-}
-// Social links render only when a real URL exists. Shape: [{ label: 'Facebook', url: 'https://...' }]
-const SOCIALS = (site.socials ?? []).filter((s) => s.url)
 
 const MOBILE_QUERY = '(max-width: 959.98px)'
 const isMobile = () => window.matchMedia(MOBILE_QUERY).matches
@@ -48,6 +41,9 @@ const MailIcon = (p) => (
 )
 
 export default function Navbar() {
+  const liveSite = useSite()
+  const TOPBAR = { phone: liveSite.phones[0], email: liveSite.email }
+  const SOCIALS = liveSite.socials
   const { pathname } = useLocation()
   const [menuOpen, setMenuOpen] = useState(false)
   const [openKey, setOpenKey] = useState(null) // `to` of the open dropdown

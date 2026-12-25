@@ -1,0 +1,157 @@
+/* Shell: fixed navy sidebar on wide screens, a top bar with a menu button on narrow ones. */
+.adm-shell { display: block; }
+
+.adm-sidebar {
+  position: fixed;
+  inset: 0 auto 0 0;
+  z-index: 40;
+  width: var(--adm-sidebar);
+  display: flex;
+  flex-direction: column;
+  background: var(--adm-navy);
+  color: #fff;
+  overflow-y: auto;
+}
+
+.adm-brand {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  padding: 1.1rem 1rem 1rem;
+}
+
+.adm-logo {
+  display: block;
+  width: 100%;
+  max-width: 7.5rem;
+  padding: 0.4rem 0.6rem;
+  background: #fff;
+  border-radius: var(--adm-radius-sm);
+}
+
+.adm-logo img { width: 100%; height: auto; }
+
+.adm-brand-name {
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: rgb(255 255 255 / 85%);
+}
+
+.adm-nav {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 0.25rem 0;
+}
+
+.adm-nav a,
+.adm-sidebar-end a,
+.adm-signout {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0.5rem 1rem 0.5rem 1.15rem;
+  color: #fff;
+  font: inherit;
+  font-size: 0.92rem;
+  text-decoration: none;
+  background: none;
+  border: 0;
+  text-align: left;
+  cursor: pointer;
+  width: 100%;
+}
+
+.adm-nav a:hover,
+.adm-sidebar-end a:hover,
+.adm-signout:hover {
+  color: #fff;
+  background: rgb(255 255 255 / 8%);
+}
+
+/* The current page: light translucent background and a 3px orange bar on the left. */
+.adm-nav a.active {
+  background: rgb(255 255 255 / 14%);
+  font-weight: 600;
+}
+
+.adm-nav a.active::before {
+  content: '';
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 3px;
+  background: var(--adm-orange);
+}
+
+.adm-sidebar-end {
+  border-top: 1px solid rgb(255 255 255 / 15%);
+  padding: 0.25rem 0 0.5rem;
+}
+
+.adm-sidebar-end a { color: rgb(255 255 255 / 85%); }
+
+.adm-body { margin-left: var(--adm-sidebar); min-height: 100vh; }
+
+.adm-main {
+  max-width: 62rem;
+  margin: 0 auto;
+  padding: 2rem clamp(1rem, 4vw, 2.5rem) 4rem;
+}
+
+.adm-topbar { display: none; }
+.adm-scrim { display: none; }
+
+@media (max-width: 899.98px) {
+  .adm-topbar {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    min-height: 56px;
+    padding: 0.25rem 0.75rem;
+    background: var(--adm-navy);
+    color: #fff;
+  }
+
+  .adm-topbar strong { font-size: 0.95rem; }
+
+  .adm-menu-btn {
+    min-width: 44px;
+    min-height: 44px;
+    padding: 0 0.9rem;
+    color: #fff;
+    font: inherit;
+    font-weight: 600;
+    background: rgb(255 255 255 / 12%);
+    border: 1px solid rgb(255 255 255 / 35%);
+    border-radius: var(--adm-radius-sm);
+    cursor: pointer;
+  }
+
+  .adm-sidebar {
+    transform: translateX(-100%);
+    visibility: hidden;
+    transition: transform 0.2s ease, visibility 0s linear 0.2s;
+  }
+
+  .adm-sidebar.is-open {
+    transform: none;
+    visibility: visible;
+    transition: transform 0.2s ease, visibility 0s;
+  }
+
+  .adm-scrim.is-open {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 35;
+    background: rgb(8 58 94 / 55%);
+  }
+
+  .adm-body { margin-left: 0; }
+  .adm-main { padding-top: 1.25rem; }
+}

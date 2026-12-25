@@ -21,6 +21,17 @@ npm run install:all     # client + server dependencies
 npm run build           # builds the website into client/dist
 ```
 
+### About `sharp` (photo processing)
+
+Uploaded photos are checked, rotated, stripped of metadata (including GPS location), resized to at most 1600px wide and
+saved as WebP by the `sharp` library. `npm install` downloads a prebuilt binary for your operating system and CPU, so
+the host needs normal outbound internet access during install and nothing else. Notes:
+- Install on the **same OS and CPU** that runs the site (do not copy `node_modules` from Windows to Linux). On Alpine/musl
+  or ARM hosts `npm install` picks the right build automatically; if it fails, run `npm install --include=optional sharp` in `/server`.
+- Memory: processing a large phone photo briefly needs about 100 to 200 MB. Very small (128 MB) hosts may need a bigger plan.
+- Uploads are limited to 10 MB. If a reverse proxy sits in front, allow request bodies of at least 11 MB for `/api/admin/uploads`.
+- No new environment variables are needed for this.
+
 ## 3. Environment variables
 
 Set these in the host's settings (or in `server/.env`, which is never committed). **Values marked secret must
@@ -48,6 +59,7 @@ The server refuses to start in production without `JWT_SECRET` and `APP_ORIGIN`.
 npm run migrate         # creates the tables (the server also does this at start-up)
 npm run seed:admin      # creates the first admin from ADMIN_EMAIL / ADMIN_PASSWORD
 npm run seed:programs   # optional: the 3 sample programs, as drafts
+npm run seed:team       # optional: imports the 6 team members from client/src/data/team.js (safe to repeat)
 npm start               # production server
 ```
 

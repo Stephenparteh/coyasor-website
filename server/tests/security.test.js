@@ -7,9 +7,9 @@ import { BOM, csvCell, toCsv } from '../src/lib/csv.js'
 import { createMailer } from '../src/lib/mailer.js'
 import { requireAdmin } from '../src/middleware/auth.js'
 import { adminRoutes } from '../src/routes/admin.js'
-import { ADMIN, del, get, goodAnswers, login, makeApp, ORIGIN, patch, post, programWithForm, validProgram } from './helpers.js'
+import { ADMIN, del, get, goodAnswers, login, makeApp, ORIGIN, patch, post, programWithForm, realPng, validProgram } from './helpers.js'
 
-const PNG = Buffer.concat([Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]), Buffer.alloc(64)])
+const PNG = await realPng()
 
 describe('every admin route is protected', () => {
   let ctx

@@ -2,55 +2,60 @@ import { useState } from 'react'
 import { Link } from 'react-router'
 import { api } from '../../lib/api'
 import useLoad from '../useLoad'
-import { LoadError } from '../ui'
+import { ConfirmDelete, Empty, Label, LoadError, Loading, Notice, PageHead } from '../ui'
 
 const STATUS = { draft: 'Draft', open: 'Open', closed: 'Closed' }
+const TONE = { draft: 'muted', open: 'good', closed: 'bad' }
 
 export default function ProgramsList() {
   const { data, error, loading, reload } = useLoad('/api/admin/programs')
-  const [message, setMessage] = useState('')
+  const [message, setMessage] = useState({ kind: 'success', text: '' })
 
   const remove = async (program) => {
-    if (!window.confirm(`Delete "${program.title}"? This cannot be undone.`)) return
     try {
       await api.delete(`/api/admin/programs/${program.id}`)
-      setMessage(`Deleted "${program.title}".`)
+      setMessage({ kind: 'success', text: `Deleted "${program.title}".` })
       reload()
     } catch (err) {
-      setMessage(err.message)
+      setMessage({ kind: 'error', text: err.message })
     }
   }
 
   if (error) return <LoadError error={error} />
   return (
     <>
-      <div className="admin-row">
-        <h1>Programs</h1>
-        <Link className="admin-btn" to="/admin/programs/new">New program</Link>
-      </div>
-      {message && <p role="status" className="admin-note">{message}</p>}
+      <PageHead title="Programs">
+        <Link className="adm-btn adm-btn--primary" to="/admin/programs/new">New program</Link>
+      </PageHead>
+      <Notice kind={message.kind}>{message.text}</Notice>
       {loading || !data ? (
-        <p role="status">Loading…</p>
+        <Loading />
       ) : data.programs.length === 0 ? (
-        <p>No programs yet.</p>
+        <Empty>No programs yet. Create the first one with “New program”.</Empty>
       ) : (
-        <div className="admin-table-wrap">
-          <table className="admin-table">
+        <div className="adm-table-wrap">
+          <table className="adm-table">
             <thead>
               <tr><th scope="col">Title</th><th scope="col">Status</th><th scope="col">Deadline</th><th scope="col"><span className="sr-only">Actions</span></th></tr>
             </thead>
             <tbody>
               {data.programs.map((p) => (
                 <tr key={p.id}>
-                  <td><Link to={`/admin/programs/${p.id}`}>{p.title}</Link><br /><span className="admin-hint">/programs/{p.slug}</span></td>
-                  <td>
-                    {STATUS[p.status]}
-                    {p.status === 'open' && p.closed && <span className="admin-hint"> (deadline passed)</span>}
+                  <td data-label="Title">
+                    <span><Link className="adm-list-title" to={`/admin/programs/${p.id}`}>{p.title}</Link><span className="adm-list-meta">/programs/{p.slug}</span></span>
                   </td>
-                  <td>{p.deadline || '—'}</td>
-                  <td className="admin-actions">
-                    <Link to={`/admin/programs/${p.id}`}>Edit</Link>
-                    <button type="button" className="admin-btn admin-btn-danger" onClick={() => remove(p)}>Delete</button>
+                  <td data-label="Status">
+                    <span>
+                      <Label tone={TONE[p.status]}>{STATUS[p.status]}</Label>
+                      {p.status === 'open' && p.closed && <span className="adm-list-meta">Deadline passed</span>}
+                    </span>
+                  </td>
+                  <td data-label="Deadline">{p.deadline || '—'}</td>
+                  <td>
+                    <span className="adm-actions">
+                      <Link className="adm-btn adm-btn--secondary adm-btn--sm" to={`/admin/programs/${p.id}`}>Edit<span className="sr-only"> {p.title}</span></Link>
+                      <ConfirmDelete what={`"${p.title}"`} onConfirm={() => remove(p)} />
+                    </span>
                   </td>
                 </tr>
               ))}

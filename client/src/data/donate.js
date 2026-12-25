@@ -13,7 +13,7 @@ export const donateAppeal = {
 
 // No payment processing: this page only shows how to give.
 // To add a method, add one more object to `methods`. icon: 'mobile' | 'bank' | 'wallet'.
-// A value of null shows "To be announced" until the real detail is added.
+// A value of null shows "To be announced" until the real detail is entered in the admin (Site details).
 export const paymentInstructions = {
   heading: "How to give",
   intro:
@@ -24,7 +24,7 @@ export const paymentInstructions = {
       title: "Mobile Money",
       icon: "mobile",
       details: [
-        // TODO: confirm the Mobile Money number and the name it is registered under.
+        // Editable in the admin under Site details; these are the defaults.
         { label: "Mobile Money number", value: site.phones[0] },
         { label: "Mobile Money name", value: site.name },
       ],
@@ -33,16 +33,16 @@ export const paymentInstructions = {
       title: "Bank",
       icon: "bank",
       details: [
-        { label: "Bank name", value: null }, // TODO
-        { label: "Account name", value: null }, // TODO
-        { label: "Account number", value: null }, // TODO
+        { label: "Bank name", value: null },
+        { label: "Account name", value: null },
+        { label: "Account number", value: null },
       ],
     },
     {
       title: "PayPal",
       icon: "wallet",
       details: [
-        { label: "PayPal email or link", value: null }, // TODO: remove this method if COYASOR has no PayPal account
+        { label: "PayPal email or link", value: null },
       ],
     },
   ],

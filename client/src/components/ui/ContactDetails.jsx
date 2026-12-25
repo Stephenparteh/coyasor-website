@@ -1,8 +1,9 @@
-import { site } from '../../data/site'
+import { useSite } from '../../hooks/useSiteSettings'
 import Icon from './Icon'
 import './ContactDetails.css'
 
 export default function ContactDetails() {
+  const site = useSite()
   return (
     <ul className="contact-details">
       <li>

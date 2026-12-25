@@ -1,8 +1,8 @@
 import { useState } from 'react'
 import { Link, useSearchParams } from 'react-router'
 import useLoad from '../useLoad'
-import { LoadError } from '../ui'
-import { STATUSES, statusLabel } from '../statuses'
+import { Empty, Label, LoadError, Loading, PageHead } from '../ui'
+import { STATUSES, statusLabel, statusTone } from '../statuses'
 
 const when = (iso) => new Date(iso).toLocaleString('en-GB', { dateStyle: 'medium', timeStyle: 'short' })
 
@@ -29,9 +29,9 @@ export default function ApplicationsList() {
   if (error) return <LoadError error={error} />
   return (
     <>
-      <h1>Applications</h1>
-      <div className="admin-card admin-filters">
-        <div className="admin-field">
+      <PageHead title="Applications" />
+      <div className="adm-filters">
+        <div className="adm-field">
           <label htmlFor="filter-program">Program</label>
           <select id="filter-program" value={programId} onChange={setFilter('program_id')}>
             <option value="">All programs</option>
@@ -40,7 +40,7 @@ export default function ApplicationsList() {
             ))}
           </select>
         </div>
-        <div className="admin-field">
+        <div className="adm-field">
           <label htmlFor="filter-status">Status</label>
           <select id="filter-status" value={status} onChange={setFilter('status')}>
             <option value="">Any status</option>
@@ -50,20 +50,20 @@ export default function ApplicationsList() {
           </select>
         </div>
         {programId ? (
-          <a className="admin-btn" href={`/api/admin/applications/export.csv?program_id=${programId}`}>Export this program as CSV</a>
+          <a className="adm-btn adm-btn--secondary" href={`/api/admin/applications/export.csv?program_id=${programId}`}>Export this program as CSV</a>
         ) : (
-          <p className="admin-hint">Choose a program to export its applications as CSV.</p>
+          <p className="adm-hint" style={{ margin: 0 }}>Choose a program to export its applications as CSV.</p>
         )}
       </div>
 
       {loading || !data ? (
-        <p role="status">Loading…</p>
+        <Loading />
       ) : data.applications.length === 0 ? (
-        <p>No applications match.</p>
+        <Empty>No applications match. Applications appear here when someone applies to an open program.</Empty>
       ) : (
         <>
-          <div className="admin-table-wrap">
-            <table className="admin-table">
+          <div className="adm-table-wrap">
+            <table className="adm-table">
               <thead>
                 <tr>
                   <th scope="col">Applicant</th>
@@ -75,23 +75,25 @@ export default function ApplicationsList() {
               <tbody>
                 {data.applications.map((a) => (
                   <tr key={a.id}>
-                    <td>
-                      <Link to={`/admin/applications/${a.id}`}>{a.applicant}</Link>
-                      {a.applicant_email && <><br /><span className="admin-hint">{a.applicant_email}</span></>}
+                    <td data-label="Applicant">
+                      <span>
+                        <Link className="adm-list-title" to={`/admin/applications/${a.id}`}>{a.applicant}</Link>
+                        {a.applicant_email && <span className="adm-list-meta">{a.applicant_email}</span>}
+                      </span>
                     </td>
-                    <td>{a.program_title}</td>
-                    <td>{a.status === 'new' ? <span className="admin-badge">New</span> : statusLabel(a.status)}</td>
-                    <td>{when(a.created_at)}</td>
+                    <td data-label="Program">{a.program_title}</td>
+                    <td data-label="Status"><Label tone={statusTone[a.status]}>{statusLabel(a.status)}</Label></td>
+                    <td data-label="Received">{when(a.created_at)}</td>
                   </tr>
                 ))}
               </tbody>
             </table>
           </div>
-          <div className="admin-row">
-            <p className="admin-hint">Showing {offset + 1}–{offset + data.applications.length} of {data.total}</p>
-            <div className="admin-actions">
-              <button type="button" className="admin-btn admin-btn-ghost" disabled={offset === 0} onClick={() => setOffset(Math.max(0, offset - 50))}>Previous</button>
-              <button type="button" className="admin-btn admin-btn-ghost" disabled={offset + 50 >= data.total} onClick={() => setOffset(offset + 50)}>Next</button>
+          <div className="adm-actions" style={{ justifyContent: 'space-between' }}>
+            <p className="adm-hint" style={{ margin: 0 }}>Showing {offset + 1}–{offset + data.applications.length} of {data.total}</p>
+            <div className="adm-actions">
+              <button type="button" className="adm-btn adm-btn--secondary adm-btn--sm" disabled={offset === 0} onClick={() => setOffset(Math.max(0, offset - 50))}>Previous</button>
+              <button type="button" className="adm-btn adm-btn--secondary adm-btn--sm" disabled={offset + 50 >= data.total} onClick={() => setOffset(offset + 50)}>Next</button>
             </div>
           </div>
         </>

@@ -1,0 +1,109 @@
+/* Admin design tokens and base rules. Everything is scoped to .adm so the public site is never touched.
+   Loaded only by the admin chunk. Flat look: thin borders, no shadows. */
+.adm {
+  --adm-navy: var(--navy, #083a5e);
+  --adm-orange: var(--orange, #f4a52b);
+  --adm-blue: #0077b0;
+  --adm-blue-light: #e3f1f8;
+  --adm-border: #dde4ea;
+  --adm-bg: #f4f6f8;
+  --adm-text: #2b3640;
+  --adm-muted: #5a6672;
+  --adm-red: #b3261e;
+  --adm-red-light: #fbe9e7;
+  --adm-green: #1d6b34;
+  --adm-green-light: #e1f3e6;
+  --adm-radius: 12px;
+  --adm-radius-sm: 6px;
+  --adm-sidebar: 220px;
+
+  min-height: 100vh;
+  background: var(--adm-bg);
+  color: var(--adm-text);
+  font-family: 'Poppins', system-ui, sans-serif;
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+.adm *,
+.adm *::before,
+.adm *::after {
+  box-sizing: border-box;
+}
+
+.adm h1,
+.adm h2,
+.adm h3 {
+  margin: 0;
+  color: var(--adm-navy);
+  font-family: inherit;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.adm h1 { font-size: clamp(1.5rem, 3vw, 1.85rem); }
+.adm h2 { font-size: 1.1rem; }
+.adm h3 { font-size: 1rem; }
+
+.adm p { margin: 0 0 0.75rem; }
+
+.adm a {
+  color: var(--adm-blue);
+  text-underline-offset: 2px;
+}
+
+.adm a:hover { color: var(--adm-navy); }
+
+/* Keyboard focus is always visible. Blue on light areas, orange on the navy sidebar. */
+.adm :focus-visible {
+  outline: 3px solid var(--adm-blue);
+  outline-offset: 2px;
+}
+
+.adm-sidebar :focus-visible,
+.adm-topbar :focus-visible {
+  outline-color: var(--adm-orange);
+}
+
+.adm .sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.adm-skip {
+  position: absolute;
+  left: 0.5rem;
+  top: -4rem;
+  z-index: 100;
+  padding: 0.6rem 1rem;
+  background: var(--adm-orange);
+  color: var(--adm-navy) !important;
+  font-weight: 600;
+  border-radius: var(--adm-radius-sm);
+}
+
+.adm-skip:focus { top: 0.5rem; }
+
+.adm-center {
+  padding: 4rem 1rem;
+  text-align: center;
+}
+
+.adm-hint {
+  margin: 0.25rem 0 0;
+  font-size: 0.85rem;
+  color: var(--adm-muted);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .adm *,
+  .adm *::before,
+  .adm *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}

@@ -12,6 +12,7 @@
     "migrate": "npm --prefix server run migrate",
     "seed:admin": "npm --prefix server run seed:admin",
     "seed:programs": "npm --prefix server run seed:programs",
+    "seed:team": "npm --prefix server run seed:team",
     "backup": "npm --prefix server run backup"
   }
 }

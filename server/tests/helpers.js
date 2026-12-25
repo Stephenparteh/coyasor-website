@@ -1,3 +1,4 @@
+import sharp from 'sharp'
 import bcrypt from 'bcryptjs'
 import request from 'supertest'
 import { loadConfig } from '../src/config.js'
@@ -80,3 +81,14 @@ export const goodAnswers = (fields, overrides = {}) => {
   const id = (label) => String(fields.find((f) => f.label === label).id)
   return { [id('Full name')]: 'Ama Kollie', [id('Email address')]: 'ama@example.org', [id('County')]: 'Bong', [id('Are you 18 or older?')]: 'yes', ...overrides }
 }
+
+// A real, small image (the upload check decodes the file, so fake bytes are refused).
+export const realPng = (width = 40, height = 30) =>
+  sharp({ create: { width, height, channels: 3, background: { r: 200, g: 60, b: 60 } } }).png().toBuffer()
+// A JPEG that carries GPS-style EXIF data and a rotation flag, to prove the upload strips and rotates.
+export const jpegWithExif = (width = 3000, height = 2000) =>
+  sharp({ create: { width, height, channels: 3, background: { r: 60, g: 120, b: 200 } } })
+    .jpeg()
+    .withExif({ IFD0: { Copyright: 'secret-copyright' }, IFD3: { GPSLatitudeRef: 'N', GPSLatitude: '6/1 18/1 0/1' } })
+    .withMetadata({ orientation: 6 })
+    .toBuffer()

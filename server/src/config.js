@@ -46,7 +46,7 @@ export function loadConfig(env = process.env) {
       from: env.SMTP_FROM || env.SMTP_USER || '',
       notifyTo: env.ADMIN_NOTIFY_EMAIL || '',
     },
-    maxUploadBytes: 5 * 1024 * 1024,
+    maxUploadBytes: 10 * 1024 * 1024,
     rateLimits: {
       login: { windowMs: 15 * 60 * 1000, limit: 10 },
       contact: { windowMs: 60 * 60 * 1000, limit: 5 },

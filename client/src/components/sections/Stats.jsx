@@ -1,4 +1,4 @@
-import { stats } from '../../data/stats'
+import { useStats } from '../../hooks/useSiteSettings'
 import useCountUp from '../../hooks/useCountUp'
 import './Stats.css'
 
@@ -22,6 +22,7 @@ function Stat({ value, suffix, label }) {
 }
 
 export default function Stats() {
+  const stats = useStats()
   return (
     <section className="stats" aria-label="COYASOR in numbers">
       <div className="container">

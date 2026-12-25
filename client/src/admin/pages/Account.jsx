@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { api, ApiError } from '../../lib/api'
 import { describedBy } from '../describedBy'
-import { Field } from '../ui'
+import { Field, Notice, PageHead } from '../ui'
 
 const empty = { currentPassword: '', newPassword: '', confirm: '' }
 
@@ -52,14 +52,14 @@ export default function Account() {
 
   return (
     <>
-      <h1>Account</h1>
-      <form className="admin-card admin-form" onSubmit={submit} noValidate>
+      <PageHead title="Account" />
+      <form className="adm-panel adm-form" onSubmit={submit} noValidate>
         <h2>Change password</h2>
         {input('currentPassword', 'Current password')}
         {input('newPassword', 'New password', 'At least 12 characters.')}
         {input('confirm', 'Repeat the new password')}
-        {message && <p role="status" className="admin-note">{message}</p>}
-        <button type="submit" className="admin-btn" disabled={busy}>{busy ? 'Saving…' : 'Change password'}</button>
+        <Notice kind={message === 'Saved.' || message.startsWith('Your password') ? 'success' : 'error'}>{message}</Notice>
+        <button type="submit" className="adm-btn adm-btn--primary" disabled={busy}>{busy ? 'Saving…' : 'Change password'}</button>
       </form>
     </>
   )

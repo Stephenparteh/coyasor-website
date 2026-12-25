@@ -2,51 +2,49 @@ import { useState } from 'react'
 import { Link, useNavigate } from 'react-router'
 import { api } from '../../lib/api'
 import useLoad from '../useLoad'
-import { LoadError } from '../ui'
+import { ConfirmDelete, Empty, LoadError, Loading, Notice, PageHead } from '../ui'
 
 export default function FormsList() {
   const navigate = useNavigate()
   const { data, error, loading, reload } = useLoad('/api/admin/forms')
-  const [message, setMessage] = useState('')
+  const [message, setMessage] = useState({ kind: 'success', text: '' })
 
   const duplicate = async (form) => {
-    setMessage('')
+    setMessage({ kind: 'success', text: '' })
     try {
       const { form: copy } = await api.post(`/api/admin/forms/${form.id}/duplicate`)
       navigate(`/admin/forms/${copy.id}`)
     } catch (err) {
-      setMessage(err.message)
+      setMessage({ kind: 'error', text: err.message })
     }
   }
 
   const remove = async (form) => {
-    if (!window.confirm(`Delete the form "${form.name}"? This cannot be undone.`)) return
-    setMessage('')
+    setMessage({ kind: 'success', text: '' })
     try {
       await api.delete(`/api/admin/forms/${form.id}`)
-      setMessage(`Deleted "${form.name}".`)
+      setMessage({ kind: 'success', text: `Deleted "${form.name}".` })
       reload()
     } catch (err) {
-      setMessage(err.message) // for example: it already has applications
+      setMessage({ kind: 'error', text: err.message }) // for example: it already has applications
     }
   }
 
   if (error) return <LoadError error={error} />
   return (
     <>
-      <div className="admin-row">
-        <h1>Forms</h1>
-        <Link className="admin-btn" to="/admin/forms/new">New form</Link>
-      </div>
-      <p className="admin-hint">An application form is attached to a program on the program's edit page. One form can be used by many programs.</p>
-      {message && <p role="status" className="admin-note">{message}</p>}
+      <PageHead title="Forms">
+        <Link className="adm-btn adm-btn--primary" to="/admin/forms/new">New form</Link>
+      </PageHead>
+      <p className="adm-hint" style={{ marginTop: '-1rem', marginBottom: '1.25rem' }}>A form is attached to a program on the program's edit page. One form can be used by many programs.</p>
+      <Notice kind={message.kind}>{message.text}</Notice>
       {loading || !data ? (
-        <p role="status">Loading…</p>
+        <Loading />
       ) : data.forms.length === 0 ? (
-        <p>No forms yet.</p>
+        <Empty>No forms yet. Create one with “New form”, then attach it to a program.</Empty>
       ) : (
-        <div className="admin-table-wrap">
-          <table className="admin-table">
+        <div className="adm-table-wrap">
+          <table className="adm-table">
             <thead>
               <tr>
                 <th scope="col">Name</th>
@@ -58,13 +56,15 @@ export default function FormsList() {
             <tbody>
               {data.forms.map((form) => (
                 <tr key={form.id}>
-                  <td><Link to={`/admin/forms/${form.id}`}>{form.name}</Link></td>
-                  <td>{form.field_count}</td>
-                  <td>{form.program_count} program{form.program_count === 1 ? '' : 's'}</td>
-                  <td className="admin-actions">
-                    <Link to={`/admin/forms/${form.id}`}>Edit</Link>
-                    <button type="button" className="admin-btn admin-btn-ghost" onClick={() => duplicate(form)}>Duplicate</button>
-                    <button type="button" className="admin-btn admin-btn-danger" onClick={() => remove(form)}>Delete</button>
+                  <td data-label="Name"><Link className="adm-list-title" to={`/admin/forms/${form.id}`}>{form.name}</Link></td>
+                  <td data-label="Questions">{form.field_count}</td>
+                  <td data-label="Used by">{form.program_count} program{form.program_count === 1 ? '' : 's'}</td>
+                  <td>
+                    <span className="adm-actions">
+                      <Link className="adm-btn adm-btn--secondary adm-btn--sm" to={`/admin/forms/${form.id}`}>Edit<span className="sr-only"> {form.name}</span></Link>
+                      <button type="button" className="adm-btn adm-btn--secondary adm-btn--sm" onClick={() => duplicate(form)} aria-label={`Duplicate ${form.name}`}>Duplicate</button>
+                      <ConfirmDelete what={`"${form.name}"`} onConfirm={() => remove(form)} />
+                    </span>
                   </td>
                 </tr>
               ))}

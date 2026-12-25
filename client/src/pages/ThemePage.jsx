@@ -1,4 +1,5 @@
 import usePageMeta from '../hooks/usePageMeta'
+import useGallery from '../hooks/useGallery'
 import PageHeader from '../components/ui/PageHeader'
 import ContentSection from '../components/ui/ContentSection'
 import ImageCarousel from '../components/ui/ImageCarousel'
@@ -7,7 +8,11 @@ import ThemeIntro from '../components/sections/ThemeIntro'
 import ThemeVideo from '../components/sections/ThemeVideo'
 import './ThemePage.css'
 
+// The admin's gallery sections and the thematic pages' slugs.
+const SECTION = { diplomacy: 'diplomacy', democracy: 'democracy', 'climate-change': 'climate', empowerment: 'empowerment' }
+
 export default function ThemePage({ theme }) {
+  const gallery = useGallery(SECTION[theme.slug] ?? 'general', theme.gallery)
   usePageMeta({ title: `${theme.title} | COYASOR Liberia`, description: theme.metaDescription })
   return (
     <>
@@ -26,7 +31,7 @@ export default function ThemePage({ theme }) {
       <section className="section section-gray" aria-labelledby="gallery-heading">
         <div className="container">
           <SectionHeading heading="Gallery" id="gallery-heading" />
-          <ImageCarousel images={theme.gallery} label={`${theme.title} gallery`} />
+          <ImageCarousel images={gallery} label={`${theme.title} gallery`} />
         </div>
       </section>
     </>

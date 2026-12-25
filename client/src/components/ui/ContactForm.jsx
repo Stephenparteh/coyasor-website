@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { api, ApiError } from '../../lib/api'
 import { contactPage } from '../../data/contact'
-import { site } from '../../data/site'
+import { useSite } from '../../hooks/useSiteSettings'
 import './ContactForm.css'
 
 const empty = { name: '', email: '', subject: '', message: '' }
@@ -17,6 +17,7 @@ const validate = (values) => {
 }
 
 export default function ContactForm() {
+  const site = useSite()
   const [values, setValues] = useState(empty)
   const [errors, setErrors] = useState({})
   const [sent, setSent] = useState(false)

@@ -1,13 +1,13 @@
-import crypto from 'node:crypto'
-import fs from 'node:fs/promises'
-import path from 'node:path'
 import { Router } from 'express'
 import multer from 'multer'
 import { HttpError, parse } from '../lib/errors.js'
-import { detectImageType } from '../lib/imageType.js'
+import { saveUploadedImage } from '../lib/images.js'
 import { adminApplication } from '../lib/applicants.js'
 import { adminMessage, adminProgram } from '../lib/serialize.js'
 import { removeUploadIfUnused } from '../lib/uploads.js'
+import { teamRoutes } from './adminTeam.js'
+import { galleryRoutes } from './adminGallery.js'
+import { settingsRoutes } from './adminSettings.js'
 import { isClosedForApplicants } from '../lib/programRules.js'
 import { requireAdmin } from '../middleware/auth.js'
 import { applicationsRoutes } from './adminApplications.js'
@@ -21,6 +21,9 @@ export function adminRoutes({ config, db }) {
   router.use(requireAdmin)
   router.use('/forms', formsRoutes({ db }))
   router.use('/applications', applicationsRoutes({ db }))
+  router.use('/team', teamRoutes({ config, db }))
+  router.use('/gallery', galleryRoutes({ config, db }))
+  router.use('/site-settings', settingsRoutes({ db }))
 
   // ---- summary ----
   router.get('/summary', async (req, res) => {
@@ -31,6 +34,10 @@ export function adminRoutes({ config, db }) {
     const [{ n: unread }] = await db('contact_messages').where({ is_read: false }).count({ n: '*' })
     const [{ n: appTotal }] = await db('applications').count({ n: '*' })
     const [{ n: appNew }] = await db('applications').where({ status: 'new' }).count({ n: '*' })
+    const [{ n: formCount }] = await db('forms').count({ n: '*' })
+    const [{ n: teamTotal }] = await db('team_members').count({ n: '*' })
+    const [{ n: teamVisible }] = await db('team_members').where({ visible: true }).count({ n: '*' })
+    const [{ n: galleryTotal }] = await db('gallery_images').count({ n: '*' })
     const latestMessages = await db('contact_messages').orderBy([{ column: 'created_at', order: 'desc' }, { column: 'id', order: 'desc' }]).limit(5)
     const latestApplications = await db('applications').orderBy([{ column: 'created_at', order: 'desc' }, { column: 'id', order: 'desc' }]).limit(5)
     const titleById = Object.fromEntries(programs.map((p) => [p.id, p.title]))
@@ -43,6 +50,9 @@ export function adminRoutes({ config, db }) {
       },
       messages: { total: Number(total), unread: Number(unread) },
       applications: { total: Number(appTotal), new: Number(appNew) },
+      forms: { total: Number(formCount) },
+      team: { total: Number(teamTotal), visible: Number(teamVisible) },
+      gallery: { total: Number(galleryTotal) },
       latestMessages: latestMessages.map(adminMessage),
       latestApplications: latestApplications.map((row) => {
         const { answers, ...summary } = adminApplication(row, titleById[row.program_id])
@@ -169,16 +179,12 @@ export function adminRoutes({ config, db }) {
   })
 
   // ---- image upload ----
+  // Every photo goes through the same processing: checked, turned upright, stripped of metadata, resized, WebP.
   const upload = multer({ storage: multer.memoryStorage(), limits: { fileSize: config.maxUploadBytes, files: 1, fields: 2 } })
 
   router.post('/uploads', upload.single('file'), async (req, res) => {
     if (!req.file) throw new HttpError(400, 'Choose an image to upload.')
-    const type = detectImageType(req.file.buffer)
-    if (!type) throw new HttpError(400, 'Only JPEG, PNG and WebP images are allowed.')
-    await fs.mkdir(config.uploadDir, { recursive: true })
-    const name = `${crypto.randomUUID()}.${type.ext}`
-    await fs.writeFile(path.join(config.uploadDir, name), req.file.buffer, { flag: 'wx' })
-    res.status(201).json({ path: `${UPLOAD_PATH}/${name}` })
+    res.status(201).json({ path: await saveUploadedImage(config, req.file.buffer) })
   })
 
   return router

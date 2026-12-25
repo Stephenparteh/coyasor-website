@@ -1,9 +1,11 @@
 import { Link } from 'react-router'
-import { footer, site } from '../../data/site'
+import { footer } from '../../data/site'
+import { useSite } from '../../hooks/useSiteSettings'
 import Icon from '../ui/Icon'
 import './Footer.css'
 
 export default function Footer() {
+  const site = useSite()
   return (
     <footer className="footer">
       <div className="container footer-grid">

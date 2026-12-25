@@ -14,3 +14,4 @@ server/uploads/
 *.db-shm
 *.db-wal
 server/backups/
+docs/screenshots/

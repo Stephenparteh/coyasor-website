@@ -13,7 +13,7 @@ export const team = [
     role: "Founder & Executive Director (FED)",
     image: {
       src: "/images/samuka-f-amos.png",
-      alt: "Portrait of Theophilus Amoo",
+      alt: "Portrait of Samuka F. Amos",
       position: "50% 20%",
     },
     // TODO: portrait not supplied yet (initials show until it is)
@@ -41,7 +41,7 @@ export const team = [
     role: "Coordinator, Thinkers Youth Summit Model United Nations (TYSMUN)",
     image: {
       src: "/images/isaac-lakpasiyoe.png",
-      alt: "Portrait of Theophilus Amoo",
+      alt: "Portrait of Isaac Lakpasiyoe",
       position: "50% 20%",
     },
     // TODO: add the portrait. There is no web file yet; the original is assets-original/Lakpasiyoe.png (convert to /images/isaac-lakpasiyoe.webp).
@@ -51,7 +51,7 @@ export const team = [
     role: "Executive Assistant",
     image: {
       src: "/images/mariam-johnson.png",
-      alt: "Portrait of Theophilus Amoo",
+      alt: "Portrait of Mariam B. Johnson",
       position: "50% 20%",
     },
     // TODO: add the portrait. There is no web file yet; the original is assets-original/Mariambjohnson.png (convert to /images/mariam-johnson.webp).
@@ -61,7 +61,7 @@ export const team = [
     role: "EmpowerU Coordinator",
     image: {
       src: "/images/augustina-appleton.png",
-      alt: "Portrait of Theophilus Amoo",
+      alt: "Portrait of Augustina L. Appleton",
       position: "50% 20%",
     },
     // TODO: add the portrait. There is no web file yet; the original is assets-original/Augustinalappleton.png (convert to /images/augustina-appleton.webp).

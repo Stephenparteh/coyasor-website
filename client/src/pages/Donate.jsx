@@ -2,7 +2,8 @@ import { useRef, useState } from 'react'
 import { Link } from 'react-router'
 import usePageMeta from '../hooks/usePageMeta'
 import { pages } from '../data/pages'
-import { donateAppeal, paymentInstructions } from '../data/donate'
+import { donateAppeal } from '../data/donate'
+import { usePaymentInstructions } from '../hooks/useSiteSettings'
 import PageHeader from '../components/ui/PageHeader'
 import Photo from '../components/ui/Photo'
 import './Donate.css'
@@ -58,7 +59,7 @@ function CopyButton({ text, label }) {
 export default function Donate() {
   const page = pages.donate
   usePageMeta(page)
-  const { heading, intro, methods, pendingLabel, contactLabel } = paymentInstructions
+  const { heading, intro, methods, pendingLabel, contactLabel } = usePaymentInstructions()
   const [active, setActive] = useState(0)
   const tabRefs = useRef([])
   const method = methods[active]

@@ -5,7 +5,8 @@ import { publicProgram } from '../lib/serialize.js'
 import { acceptsApplications } from '../lib/programRules.js'
 import { applicantInfo } from '../lib/applicants.js'
 import { fieldFromRow, publicField, validateAnswers } from '../lib/formFields.js'
-import { contactSchema } from '../schemas.js'
+import { readSettings } from '../lib/settings.js'
+import { GALLERY_SECTIONS, contactSchema } from '../schemas.js'
 
 export function publicRoutes({ config, db, mailer }) {
   const router = Router()
@@ -14,6 +15,35 @@ export function publicRoutes({ config, db, mailer }) {
     await db.raw('select 1')
     res.json({ ok: true })
   })
+
+  // Visible team members in the order set in the admin.
+  router.get('/team', async (req, res) => {
+    const rows = await db('team_members').where({ visible: true }).orderBy([{ column: 'position' }, { column: 'id' }])
+    res.json({
+      members: rows.map((m) => ({
+        id: m.id,
+        name: m.name,
+        role: m.role,
+        photo: m.photo,
+        photo_focus: m.photo_focus,
+        socials: Object.fromEntries(Object.entries({ facebook: m.facebook_url, x: m.x_url, linkedin: m.linkedin_url }).filter(([, url]) => url)),
+      })),
+    })
+  })
+
+  // Visible gallery images, optionally for one section.
+  router.get('/gallery', async (req, res) => {
+    const query = db('gallery_images').where({ visible: true })
+    if (req.query.section !== undefined) {
+      if (!GALLERY_SECTIONS.includes(req.query.section)) throw new HttpError(400, 'Unknown section.')
+      query.where({ section: req.query.section })
+    }
+    const rows = await query.orderBy([{ column: 'section' }, { column: 'position' }, { column: 'id' }])
+    res.json({ images: rows.map((r) => ({ id: r.id, image: r.image, alt: r.alt, caption: r.caption, section: r.section })) })
+  })
+
+  // Editable site details (contact info, socials, donation details, Home numbers). Nothing secret is stored here.
+  router.get('/site-settings', async (req, res) => res.json({ settings: await readSettings(db) }))
 
   const loadFields = async (formId) => {
     if (!formId) return []

@@ -2,9 +2,9 @@ import assert from 'node:assert/strict'
 import fs from 'node:fs'
 import { after, before, describe, it } from 'node:test'
 import request from 'supertest'
-import { del, get, login, makeApp, ORIGIN, patch, post, validProgram } from './helpers.js'
+import { del, get, login, makeApp, ORIGIN, patch, post, realPng, validProgram } from './helpers.js'
 
-const PNG = Buffer.concat([Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]), Buffer.alloc(64)])
+const PNG = await realPng()
 
 describe('programs and admin routes', () => {
   let ctx
@@ -102,15 +102,15 @@ describe('programs and admin routes', () => {
   it('uploads a real image, refuses fakes and big files, and serves it', async () => {
     const ok = await request(ctx.app).post('/api/admin/uploads').set('Origin', ORIGIN).set('Cookie', cookie).attach('file', PNG, 'photo.png')
     assert.equal(ok.status, 201)
-    assert.match(ok.body.path, /^\/uploads\/[0-9a-f-]{36}\.png$/)
+    assert.match(ok.body.path, /^\/uploads\/[0-9a-f-]{36}\.webp$/)
     const served = await request(ctx.app).get(ok.body.path)
     assert.equal(served.status, 200)
-    assert.equal(served.headers['content-type'], 'image/png')
+    assert.equal(served.headers['content-type'], 'image/webp')
 
     const fake = await request(ctx.app).post('/api/admin/uploads').set('Origin', ORIGIN).set('Cookie', cookie).attach('file', Buffer.from('<svg xmlns="http://www.w3.org/2000/svg"></svg>'), { filename: 'a.png', contentType: 'image/png' })
     assert.equal(fake.status, 400)
 
-    const big = Buffer.concat([PNG, Buffer.alloc(5 * 1024 * 1024)])
+    const big = Buffer.concat([PNG, Buffer.alloc(10 * 1024 * 1024)])
     const tooBig = await request(ctx.app).post('/api/admin/uploads').set('Origin', ORIGIN).set('Cookie', cookie).attach('file', big, 'big.png')
     assert.equal(tooBig.status, 413)
   })

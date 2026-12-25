@@ -1,11 +1,13 @@
 import { Link } from 'react-router'
-import { team, teamSection } from '../../data/team'
+import { teamSection } from '../../data/team'
+import useTeam from '../../hooks/useTeam'
 import Photo from '../ui/Photo'
 import SectionHeading from '../ui/SectionHeading'
 import TeamCard from '../ui/TeamCard'
 import './TeamPreview.css'
 
 export default function TeamPreview() {
+  const team = useTeam()
   const { heading, link, previewCount, image } = teamSection
   return (
     <section className="section" aria-labelledby="team-heading">
