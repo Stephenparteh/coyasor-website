@@ -1,0 +1,55 @@
+.apply-form select {
+  width: 100%;
+  padding: 0.7rem 0;
+  font: inherit;
+  color: var(--heading);
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid #8a919a;
+}
+
+.apply-form select:focus {
+  outline: none;
+  border-bottom-color: #0077b0;
+  box-shadow: 0 1px 0 0 #0077b0;
+}
+
+.apply-group {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.apply-group legend {
+  margin-bottom: 0.35rem;
+  padding: 0;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--heading);
+}
+
+.apply-choice {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 0.3rem 0;
+  font-weight: 400;
+}
+
+.apply-choice input {
+  width: 1.1rem;
+  height: 1.1rem;
+  padding: 0;
+  border: 0;
+  accent-color: var(--blue-dark);
+}
+
+.apply-help {
+  margin: 0.25rem 0 0;
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+
+.apply-success {
+  padding: 1rem 0;
+}

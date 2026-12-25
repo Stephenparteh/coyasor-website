@@ -11,6 +11,7 @@
     "test": "npm --prefix server test",
     "migrate": "npm --prefix server run migrate",
     "seed:admin": "npm --prefix server run seed:admin",
-    "seed:programs": "npm --prefix server run seed:programs"
+    "seed:programs": "npm --prefix server run seed:programs",
+    "backup": "npm --prefix server run backup"
   }
 }

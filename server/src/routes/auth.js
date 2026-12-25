@@ -46,8 +46,9 @@ export function authRoutes({ config, db }) {
       throw new HttpError(400, 'Please check the highlighted fields.', { newPassword: 'Choose a password you have not used just now.' })
     }
     const password_hash = await bcrypt.hash(newPassword, config.bcryptRounds)
-    await db('users').where({ id: user.id }).update({ password_hash })
-    setSessionCookie(res, config, user) // fresh 8 hours
+    const token_version = user.token_version + 1 // signs out every other session
+    await db('users').where({ id: user.id }).update({ password_hash, token_version })
+    setSessionCookie(res, config, { ...user, token_version }) // this session stays signed in
     res.json({ ok: true })
   })
 

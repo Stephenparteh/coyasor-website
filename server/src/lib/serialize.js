@@ -13,6 +13,7 @@ export function publicProgram(row, now = new Date()) {
     status: closed ? 'closed' : 'open',
     deadline: row.deadline,
     acceptingApplications: acceptsApplications(row, now),
+    hasForm: Boolean(row.form_id),
   }
 }
 

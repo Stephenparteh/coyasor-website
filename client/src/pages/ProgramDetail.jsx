@@ -4,6 +4,7 @@ import { pages, programsPage } from '../data/pages'
 import { useProgram } from '../hooks/usePrograms'
 import { formatDeadline, programsSection } from '../data/programs'
 import PageHeader from '../components/ui/PageHeader'
+import ApplicationForm from '../components/ui/ApplicationForm'
 import NotFound from './NotFound'
 import './ProgramDetail.css'
 
@@ -49,8 +50,13 @@ export default function ProgramDetail() {
           ))}
           <div className="card card-body program-apply">
             <h2>{programsPage.applyHeading}</h2>
-            {/* TODO: the form builder will replace this message. */}
-            <p>{open ? programsPage.formComingSoon : programsPage.closedMessage}</p>
+            {!open ? (
+              <p>{programsPage.closedMessage}</p>
+            ) : program.form ? (
+              <ApplicationForm fields={program.form.fields} programSlug={program.slug} />
+            ) : (
+              <p>{programsPage.notOpenYet}</p>
+            )}
           </div>
         </div>
       </section>

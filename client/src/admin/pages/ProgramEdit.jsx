@@ -8,11 +8,12 @@ import { Field, LoadError } from '../ui'
 const slugify = (text) =>
   text.toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 80)
 
-const blank = { title: '', slug: '', summary: '', description: '', image_path: '', image_alt: '', status: 'draft', deadline: '' }
+const blank = { title: '', slug: '', summary: '', description: '', image_path: '', image_alt: '', status: 'draft', deadline: '', form_id: '' }
 
 function ProgramForm({ program }) {
   const navigate = useNavigate()
   const isNew = !program
+  const forms = useLoad('/api/admin/forms')
   const [values, setValues] = useState(program ? { ...blank, ...Object.fromEntries(Object.entries(program).map(([k, v]) => [k, v ?? ''])) } : blank)
   const [slugEdited, setSlugEdited] = useState(!isNew)
   const [errors, setErrors] = useState({})
@@ -54,7 +55,7 @@ function ProgramForm({ program }) {
     }
     setBusy(true)
     const body = { ...values, deadline: values.deadline || null, image_path: values.image_path || null, image_alt: values.image_path ? values.image_alt : null }
-    delete body.id; delete body.created_at; delete body.updated_at; delete body.form_id; delete body.closed; delete body.acceptingApplications
+    delete body.id; delete body.created_at; delete body.updated_at; delete body.closed; delete body.acceptingApplications
     try {
       if (isNew) {
         const { program: created } = await api.post('/api/admin/programs', body)
@@ -120,6 +121,12 @@ function ProgramForm({ program }) {
               <option value="closed">Closed</option>
             </select>
           ), 'Draft programs are not shown on the website.')}
+          {field('form_id', 'Application form', (
+            <select {...props('form_id', 'Applicants answer the questions of this form. Create forms under Forms.')}>
+              <option value="">No form (applications not open yet)</option>
+              {(forms.data?.forms ?? []).map((f) => <option key={f.id} value={f.id}>{f.name}</option>)}
+            </select>
+          ), 'Applicants answer the questions of this form. Create forms under Forms.')}
           {field('deadline', 'Deadline (optional)', <input type="date" {...props('deadline', 'Open until the end of this day, Liberia time.')} />, 'Open until the end of this day, Liberia time.')}
         </div>
 

@@ -10,6 +10,7 @@ import { jsonOnly, noIndex, originGuard } from './middleware/security.js'
 import { adminRoutes, UPLOAD_PATH } from './routes/admin.js'
 import { authRoutes } from './routes/auth.js'
 import { publicRoutes } from './routes/public.js'
+import { createMailer } from './lib/mailer.js'
 
 // What the public site loads: Google Maps embed, YouTube thumbnails and click-to-load player.
 // Fonts are bundled with the site (fontsource), so no Google Fonts domain is needed.
@@ -34,7 +35,7 @@ export function contentSecurityPolicy(config) {
   }
 }
 
-export function createApp({ config, db }) {
+export function createApp({ config, db, mailer = createMailer(config) }) {
   const app = express()
   app.disable('x-powered-by')
   if (config.trustProxy !== undefined) app.set('trust proxy', config.trustProxy)
@@ -47,11 +48,11 @@ export function createApp({ config, db }) {
   api.use(noIndex)
   api.use(originGuard(config.appOrigins))
   api.use(jsonOnly('/admin/uploads'))
-  api.use(express.json({ limit: '100kb' }))
+  api.use(express.json({ limit: '300kb' })) // a long application can hold dozens of text answers
   api.use(sessionLoader({ config, db }))
   api.use('/auth', authRoutes({ config, db }))
   api.use('/admin', adminRoutes({ config, db }))
-  api.use('/', publicRoutes({ config, db }))
+  api.use('/', publicRoutes({ config, db, mailer }))
   api.use((req, res, next) => next(new HttpError(404, 'Not found.')))
   app.use('/api', api)
 

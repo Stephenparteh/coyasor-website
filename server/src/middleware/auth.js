@@ -5,7 +5,7 @@ export const COOKIE_NAME = 'coyasor_session'
 const SESSION_HOURS = 8
 
 export function setSessionCookie(res, config, user) {
-  const token = jwt.sign({ sub: String(user.id), role: user.role }, config.jwtSecret, {
+  const token = jwt.sign({ sub: String(user.id), role: user.role, tv: user.token_version ?? 0 }, config.jwtSecret, {
     algorithm: 'HS256',
     expiresIn: `${SESSION_HOURS}h`,
   })
@@ -30,7 +30,8 @@ export function sessionLoader({ config, db }) {
     try {
       const payload = jwt.verify(token, config.jwtSecret, { algorithms: ['HS256'] })
       const user = await db('users').where({ id: Number(payload.sub) }).first()
-      if (user) req.user = { id: user.id, email: user.email, role: user.role }
+      // A token from before the last password change has an older version and is no longer valid.
+      if (user && (payload.tv ?? 0) === user.token_version) req.user = { id: user.id, email: user.email, role: user.role }
     } catch {
       // Expired or tampered token: treat as signed out.
     }

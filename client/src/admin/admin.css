@@ -324,3 +324,14 @@
     grid-template-columns: 1fr 1fr;
   }
 }
+
+/* Forms, applications and dashboard lists */
+.admin-list { margin: 0; padding-left: 1.1rem; }
+.admin-filters { display: flex; flex-wrap: wrap; gap: 1rem; align-items: flex-end; }
+.admin-answers { margin: 0; }
+.admin-answers dt { font-weight: 600; margin-top: 1rem; }
+.admin-answers dd { margin: 0.25rem 0 0; }
+.admin-check { display: flex; align-items: center; gap: 0.5rem; margin: 0.75rem 0; }
+.admin-fields { list-style: none; margin: 1rem 0; padding: 0; display: grid; gap: 1rem; }
+.admin-field-card h2 { margin-top: 0; font-size: 1.05rem; }
+.admin-preview-form { margin-top: 2rem; max-width: 40rem; }

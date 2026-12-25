@@ -50,6 +50,7 @@ const programFields = {
   image_alt: z.preprocess(blankToNull, z.string().trim().max(200, 'Alt text must be 200 characters or fewer.').nullable()),
   status: z.enum(['draft', 'open', 'closed'], { error: 'Choose draft, open or closed.' }),
   deadline: z.preprocess(blankToNull, z.string().refine(validDate, 'Enter a real date (YYYY-MM-DD).').nullable()),
+  form_id: z.preprocess((v) => { const x = blankToNull(v); return typeof x === 'string' && /^\d{1,9}$/.test(x.trim()) ? Number(x) : x }, z.number({ error: 'Choose a form from the list.' }).int().positive().nullable()),
 }
 
 // An image needs alt text.
@@ -62,6 +63,7 @@ export const programCreateSchema = z
     image_path: programFields.image_path.optional(),
     image_alt: programFields.image_alt.optional(),
     deadline: programFields.deadline.optional(),
+    form_id: programFields.form_id.optional(),
   })
   .strict()
   .refine(needsAlt, altMessage)
@@ -77,6 +79,7 @@ export const programUpdateSchema = z
     image_alt: programFields.image_alt.optional(),
     status: programFields.status.optional(),
     deadline: programFields.deadline.optional(),
+    form_id: programFields.form_id.optional(),
   })
   .strict()
 

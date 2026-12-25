@@ -2,6 +2,10 @@ import { useEffect, useState } from 'react'
 import { Link, Navigate, NavLink, Outlet, Route, Routes, useNavigate } from 'react-router'
 import { api, ApiError } from '../lib/api'
 import Account from './pages/Account'
+import ApplicationDetail from './pages/ApplicationDetail'
+import ApplicationsList from './pages/ApplicationsList'
+import FormEdit from './pages/FormEdit'
+import FormsList from './pages/FormsList'
 import Dashboard from './pages/Dashboard'
 import Login from './pages/Login'
 import Messages from './pages/Messages'
@@ -55,6 +59,8 @@ function AdminLayout() {
         <nav aria-label="Admin">
           <NavLink to="/admin" end>Dashboard</NavLink>
           <NavLink to="/admin/programs">Programs</NavLink>
+          <NavLink to="/admin/forms">Forms</NavLink>
+          <NavLink to="/admin/applications">Applications</NavLink>
           <NavLink to="/admin/messages">Messages</NavLink>
           <NavLink to="/admin/account">Account</NavLink>
         </nav>
@@ -80,6 +86,11 @@ export default function AdminApp() {
         <Route path="programs" element={<ProgramsList />} />
         <Route path="programs/new" element={<ProgramEdit />} />
         <Route path="programs/:id" element={<ProgramEdit />} />
+        <Route path="forms" element={<FormsList />} />
+        <Route path="forms/new" element={<FormEdit />} />
+        <Route path="forms/:id" element={<FormEdit />} />
+        <Route path="applications" element={<ApplicationsList />} />
+        <Route path="applications/:id" element={<ApplicationDetail />} />
         <Route path="messages" element={<Messages />} />
         <Route path="account" element={<Account />} />
         <Route path="*" element={<Navigate to="/admin" replace />} />

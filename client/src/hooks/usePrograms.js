@@ -13,6 +13,8 @@ export const fromApi = (p) => ({
   status: p.status,
   image: p.image ? { ...p.image, position: '50% 30%' } : undefined,
   sample: false,
+  hasForm: Boolean(p.hasForm),
+  form: p.form ?? null,
 })
 
 // The Home page asks for programs twice (hero notice and cards): share one request.

@@ -38,10 +38,19 @@ export function loadConfig(env = process.env) {
     databaseFile: env.DATABASE_FILE === ':memory:' ? ':memory:' : path.resolve(serverRoot, env.DATABASE_FILE || 'data/coyasor.db'),
     uploadDir: path.resolve(serverRoot, env.UPLOAD_DIR || 'uploads'),
     clientDist: path.resolve(serverRoot, env.CLIENT_DIST || '../client/dist'),
+    smtp: {
+      host: env.SMTP_HOST || '',
+      port: toNumber(env.SMTP_PORT, 587),
+      user: env.SMTP_USER || '',
+      pass: env.SMTP_PASS || '',
+      from: env.SMTP_FROM || env.SMTP_USER || '',
+      notifyTo: env.ADMIN_NOTIFY_EMAIL || '',
+    },
     maxUploadBytes: 5 * 1024 * 1024,
     rateLimits: {
       login: { windowMs: 15 * 60 * 1000, limit: 10 },
       contact: { windowMs: 60 * 60 * 1000, limit: 5 },
+      apply: { windowMs: 60 * 60 * 1000, limit: 5 },
     },
   }
 }

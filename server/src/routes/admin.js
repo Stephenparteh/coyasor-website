@@ -5,9 +5,13 @@ import { Router } from 'express'
 import multer from 'multer'
 import { HttpError, parse } from '../lib/errors.js'
 import { detectImageType } from '../lib/imageType.js'
+import { adminApplication } from '../lib/applicants.js'
 import { adminMessage, adminProgram } from '../lib/serialize.js'
+import { removeUploadIfUnused } from '../lib/uploads.js'
 import { isClosedForApplicants } from '../lib/programRules.js'
 import { requireAdmin } from '../middleware/auth.js'
+import { applicationsRoutes } from './adminApplications.js'
+import { formsRoutes } from './adminForms.js'
 import { idSchema, messagePatchSchema, needsAlt, programCreateSchema, programUpdateSchema } from '../schemas.js'
 
 export const UPLOAD_PATH = '/uploads'
@@ -15,6 +19,8 @@ export const UPLOAD_PATH = '/uploads'
 export function adminRoutes({ config, db }) {
   const router = Router()
   router.use(requireAdmin)
+  router.use('/forms', formsRoutes({ db }))
+  router.use('/applications', applicationsRoutes({ db }))
 
   // ---- summary ----
   router.get('/summary', async (req, res) => {
@@ -23,6 +29,11 @@ export function adminRoutes({ config, db }) {
     const count = (fn) => programs.filter(fn).length
     const [{ n: total }] = await db('contact_messages').count({ n: '*' })
     const [{ n: unread }] = await db('contact_messages').where({ is_read: false }).count({ n: '*' })
+    const [{ n: appTotal }] = await db('applications').count({ n: '*' })
+    const [{ n: appNew }] = await db('applications').where({ status: 'new' }).count({ n: '*' })
+    const latestMessages = await db('contact_messages').orderBy([{ column: 'created_at', order: 'desc' }, { column: 'id', order: 'desc' }]).limit(5)
+    const latestApplications = await db('applications').orderBy([{ column: 'created_at', order: 'desc' }, { column: 'id', order: 'desc' }]).limit(5)
+    const titleById = Object.fromEntries(programs.map((p) => [p.id, p.title]))
     res.json({
       programs: {
         total: programs.length,
@@ -31,6 +42,12 @@ export function adminRoutes({ config, db }) {
         closed: count((p) => p.status !== 'draft' && isClosedForApplicants(p, now)),
       },
       messages: { total: Number(total), unread: Number(unread) },
+      applications: { total: Number(appTotal), new: Number(appNew) },
+      latestMessages: latestMessages.map(adminMessage),
+      latestApplications: latestApplications.map((row) => {
+        const { answers, ...summary } = adminApplication(row, titleById[row.program_id])
+        return summary
+      }),
     })
   })
 
@@ -46,6 +63,11 @@ export function adminRoutes({ config, db }) {
     if (exceptId) query.whereNot({ id: exceptId })
     return Boolean(await query.first())
   }
+  const checkForm = async (formId) => {
+    if (formId && !(await db('forms').where({ id: formId }).first())) {
+      throw new HttpError(400, 'Please check the highlighted fields.', { form_id: 'That form no longer exists.' })
+    }
+  }
   const slugError = () => new HttpError(409, 'Please check the highlighted fields.', { slug: 'Another program already uses this slug.' })
 
   router.get('/programs', async (req, res) => {
@@ -60,12 +82,14 @@ export function adminRoutes({ config, db }) {
   router.post('/programs', async (req, res) => {
     const data = parse(programCreateSchema, req.body)
     if (await slugTaken(data.slug)) throw slugError()
+    await checkForm(data.form_id)
     const now = new Date().toISOString()
     const [id] = await db('programs').returning('id').insert({
       ...data,
       image_path: data.image_path ?? null,
       image_alt: data.image_path ? data.image_alt : null,
       deadline: data.deadline ?? null,
+      form_id: data.form_id ?? null,
       created_at: now,
       updated_at: now,
     })
@@ -82,16 +106,27 @@ export function adminRoutes({ config, db }) {
       throw new HttpError(400, 'Please check the highlighted fields.', { image_alt: 'Alt text is required when there is an image.' })
     }
     if (changes.slug && (await slugTaken(changes.slug, existing.id))) throw slugError()
+    if (changes.form_id !== undefined) await checkForm(changes.form_id)
     if (!merged.image_path) changes.image_alt = null
     await db('programs')
       .where({ id: existing.id })
       .update({ ...changes, updated_at: new Date().toISOString() })
+    // The photo was replaced or removed: delete the old file (unless another program still uses it).
+    if (existing.image_path && existing.image_path !== merged.image_path) await removeUploadIfUnused(config, db, existing.image_path)
     res.json({ program: adminProgram(await db('programs').where({ id: existing.id }).first()) })
   })
 
   router.delete('/programs/:id', async (req, res) => {
     const existing = await loadProgram(req.params.id)
+    const [{ n }] = await db('applications').where({ program_id: existing.id }).count({ n: '*' })
+    if (Number(n) > 0) {
+      throw new HttpError(
+        409,
+        `This program has ${n} application${Number(n) === 1 ? '' : 's'}, so it cannot be deleted. Export or delete the applications first, or set the program to Closed.`,
+      )
+    }
     await db('programs').where({ id: existing.id }).del()
+    await removeUploadIfUnused(config, db, existing.image_path)
     res.json({ ok: true })
   })
 
