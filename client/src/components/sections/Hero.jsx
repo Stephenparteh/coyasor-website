@@ -1,11 +1,13 @@
 import { Link } from 'react-router'
 import { hero } from '../../data/hero'
+import { usePrograms } from '../../hooks/usePrograms'
 import { getApplicationNotice } from '../../data/programs'
 import './Hero.css'
 
 export default function Hero() {
   const { headline, subline, primary, secondary, background } = hero
-  const notice = getApplicationNotice()
+  const { programs } = usePrograms()
+  const notice = getApplicationNotice(programs)
   const variant = hero.variant ?? 'split' // 'split' | 'layered' | 'full'
   const position =
     variant === 'full' ? background.positionFull ?? '50% 12%' : background.position ?? '45% 55%'

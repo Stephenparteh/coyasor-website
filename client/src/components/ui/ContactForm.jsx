@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { api, ApiError } from '../../lib/api'
 import { contactPage } from '../../data/contact'
 import { site } from '../../data/site'
 import './ContactForm.css'
@@ -19,23 +20,49 @@ export default function ContactForm() {
   const [values, setValues] = useState(empty)
   const [errors, setErrors] = useState({})
   const [sent, setSent] = useState(false)
+  const [sending, setSending] = useState(false)
+  const [serverError, setServerError] = useState('')
 
   const update = (field) => (e) => {
     setValues((v) => ({ ...v, [field]: e.target.value }))
     if (errors[field]) setErrors((errs) => ({ ...errs, [field]: undefined }))
   }
 
-  // TODO: connect to the backend (POST to /server) once it exists. Front end only for now.
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault()
+    setServerError('')
     const found = validate(values)
     setErrors(found)
     if (Object.keys(found).length) {
       document.getElementById(`contact-${Object.keys(found)[0]}`)?.focus()
       return
     }
-    setValues(empty)
-    setSent(true)
+    setSending(true)
+    try {
+      await api.post('/api/contact', {
+        name: values.name.trim(),
+        email: values.email.trim(),
+        subject: values.subject.trim(),
+        message: values.message.trim(),
+        website: e.currentTarget.elements.website.value, // hidden spam trap
+      })
+      setValues(empty)
+      setSent(true)
+    } catch (err) {
+      if (err instanceof ApiError && err.fields) {
+        // The server found a problem with a field: show it on that field.
+        const fromServer = Object.fromEntries(Object.entries(err.fields).filter(([key]) => key in empty))
+        if (Object.keys(fromServer).length) {
+          setErrors(fromServer)
+          document.getElementById(`contact-${Object.keys(fromServer)[0]}`)?.focus()
+          return
+        }
+      }
+      // 429 (too many messages) comes with its own friendly text; anything else gets ours.
+      setServerError(err instanceof ApiError && err.status === 429 ? err.message : contactPage.serverError)
+    } finally {
+      setSending(false)
+    }
   }
 
   if (sent) {
@@ -87,8 +114,18 @@ export default function ContactForm() {
       </div>
       {renderField('subject')}
       {renderField('message')}
-      <button type="submit" className="btn btn-primary">
-        {contactPage.submit}
+      {/* Spam trap: hidden from people, filled in by bots. The server drops messages that fill it. */}
+      <div className="field-trap" aria-hidden="true">
+        <label htmlFor="contact-website">Website</label>
+        <input id="contact-website" name="website" type="text" tabIndex={-1} autoComplete="off" defaultValue="" />
+      </div>
+      {serverError && (
+        <p className="field-error" role="alert">
+          {serverError}
+        </p>
+      )}
+      <button type="submit" className="btn btn-primary" disabled={sending}>
+        {sending ? contactPage.sending : contactPage.submit}
       </button>
     </form>
   )

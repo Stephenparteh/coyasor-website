@@ -6,3 +6,10 @@ dist/
 *.log
 .DS_Store
 assets-original/
+
+# Backend runtime files
+server/data/
+server/uploads/
+*.db
+*.db-shm
+*.db-wal

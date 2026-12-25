@@ -1,20 +1,33 @@
 import { Link, useParams } from 'react-router'
 import usePageMeta from '../hooks/usePageMeta'
 import { pages, programsPage } from '../data/pages'
-import { formatDeadline, programs, programsSection } from '../data/programs'
+import { useProgram } from '../hooks/usePrograms'
+import { formatDeadline, programsSection } from '../data/programs'
 import PageHeader from '../components/ui/PageHeader'
 import NotFound from './NotFound'
 import './ProgramDetail.css'
 
 export default function ProgramDetail() {
   const { slug } = useParams()
-  const program = programs.find((p) => p.slug === slug)
+  const { status, program } = useProgram(slug)
   usePageMeta(
     program
       ? { title: `${program.title} | COYASOR Liberia`, description: program.summary }
       : pages.notFound,
   )
-  if (!program) return <NotFound />
+  if (status === 'notfound') return <NotFound />
+  if (status === 'loading' || status === 'error') {
+    return (
+      <section className="section">
+        <div className="container narrow">
+          <p role={status === 'error' ? 'alert' : 'status'}>
+            {status === 'error' ? programsPage.errorMessage : programsPage.loadingMessage}
+          </p>
+          <Link to="/programs">{programsPage.backLabel}</Link>
+        </div>
+      </section>
+    )
+  }
 
   const open = program.status === 'open'
   return (

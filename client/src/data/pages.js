@@ -76,6 +76,9 @@ export const programsPage = {
   applyHeading: 'Apply',
   // TODO: the form builder will replace this message.
   formComingSoon: 'Application form coming soon',
+  loadingMessage: 'Loading programs…',
+  emptyMessage: 'No programs are open right now. Please check back soon.',
+  errorMessage: 'We could not load the programs just now. Please try again in a moment.',
   sampleNote: 'These are example programs. Real programs will be added through the admin dashboard.',
   closedMessage: 'Applications for this program are closed.',
 }

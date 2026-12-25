@@ -22,7 +22,7 @@ export const contactPage = {
     message: "Please write a message.",
   },
   successTitle: "Thank you for your message.",
-  // TODO: remove this notice once the form is connected to the backend.
-  successNotice:
-    "This form is not connected yet, so your message was not sent. Please email us instead.",
+  successNotice: "We have received your message and will reply by email as soon as we can.",
+  sending: "Sending…",
+  serverError: "Sorry, we could not send your message just now. Please try again, or email us instead.",
 };

@@ -1,3 +1,4 @@
+import { lazy, Suspense } from 'react'
 import { Navigate, Route, Routes } from 'react-router'
 import Layout from './components/layout/Layout'
 import { themes } from './data/themes'
@@ -12,9 +13,20 @@ import Team from './pages/Team'
 import ThematicAreas from './pages/ThematicAreas'
 import ThemePage from './pages/ThemePage'
 
+// The admin area is loaded only when someone opens /admin, so public visitors never download it.
+const AdminApp = lazy(() => import('./admin/AdminApp'))
+
 export default function App() {
   return (
     <Routes>
+      <Route
+        path="admin/*"
+        element={
+          <Suspense fallback={<p role="status" style={{ padding: '3rem 1rem', textAlign: 'center' }}>Loading…</p>}>
+            <AdminApp />
+          </Suspense>
+        }
+      />
       <Route element={<Layout />}>
         <Route index element={<Home />} />
         <Route path="about" element={<About />} />

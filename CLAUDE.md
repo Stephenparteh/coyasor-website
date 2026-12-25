@@ -6,8 +6,8 @@ existing WordPress site. Screenshots of the old homepage are in `reference/curre
 
 ## Stack
 - React + Vite in `/client`.
-- A Node/Express backend in `/server` and an admin dashboard will be added later.
-  **Do NOT build the backend yet.**
+- A Node/Express backend in `/server` (SQLite via Knex) and an admin area at `/admin` (in `/client/src/admin`).
+  Session 1 is built: see `docs/BACKEND_STATUS.md`. The form builder and applications come next.
 
 ## Content
 - All page content (text, images, team, stats, events, partners, testimonials) lives in

@@ -8,6 +8,9 @@ export const programsSection = {
   statusLabels: { open: 'Open', closed: 'Closed' },
 }
 
+// Shown when a program has no deadline date.
+export const noDeadlineText = 'To be announced'
+
 const description = [
   'This is a sample program that shows how a program page will look. Real programs will be added through the admin dashboard.',
 ]
